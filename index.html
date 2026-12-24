@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#f7dcc4">
+<meta name="description" content="Practise short text chats in beginner Mandarin, then send one message to a real friend.">
+<meta property="og:title" content="Text Back">
+<meta property="og:description" content="Practise short text chats in beginner Mandarin, then send one message to a real friend.">
+<meta property="og:image" content="https://0xroshii.github.io/text-back/icon.png">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<title>Text Back</title>
+<style>
+:root{color-scheme:light;--bg:#f7dcc4;--sheet:#fffaf4;--ink:#2b2320;--soft:#6a564c;--line:#dfc2a9;--sea:#0b6470;--warm:#b8371f}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html,body{margin:0;min-height:100%;background:var(--bg)}
+body{font:17px/1.4 system-ui,-apple-system,'Segoe UI',sans-serif;color:var(--ink);-webkit-tap-highlight-color:transparent}
+#app{max-width:560px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:12px}
+#app.chat{height:100vh;height:100dvh;padding-bottom:0;gap:0}
+h1,h2,p{margin:0}h1{font-size:32px;line-height:1.1;letter-spacing:-.02em}h2{font-size:20px;line-height:1.2}
+a,button{font:inherit;font-weight:700;color:var(--ink);background:var(--sheet);border:2px solid var(--line);border-radius:14px;min-height:46px;padding:6px 14px;cursor:pointer;touch-action:manipulation;text-decoration:none}
+a{display:inline-flex;align-items:center;align-self:flex-start;background:none;border-color:var(--ink)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}button:active{transform:translateY(1px)}
+.main{background:var(--sea);border-color:var(--sea);color:#fff;min-height:54px;font-size:19px;width:100%}
+.main:disabled{opacity:.45;cursor:default}
+.soft{color:var(--soft);font-size:16px}.card{background:var(--sheet);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:9px}
+.pick{display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left;width:100%}.pick small{font-size:15px;font-weight:500;color:var(--soft);flex:none}
+.py{font-weight:700;font-size:19px;line-height:1.3;display:block}.hz{display:block;font-size:17px;line-height:1.35}.en{display:block;font-size:16px;color:var(--soft)}
+.row{display:flex;gap:8px;flex-wrap:wrap}.row button{flex:1 1 90px}.phrase+.phrase{border-top:2px solid var(--line);padding-top:12px}.phrase{display:flex;flex-direction:column;gap:8px}
+.top{display:flex;align-items:center;gap:10px;padding-bottom:8px}.top b{flex:1;text-align:right;color:var(--soft);font-size:16px}
+#thread{flex:1 1 0;min-height:80px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding:4px 0 12px}
+.b{max-width:86%;border-radius:18px;padding:8px 13px;text-align:left;font-weight:400;min-height:44px}.b:first-child{margin-top:auto}
+.f{align-self:flex-start;border:0;border-bottom-left-radius:4px}.m{align-self:flex-end;border:0;border-bottom-right-radius:4px;background:var(--sea);color:#fff}.m .en{color:#d9eef0}
+#thread>*{flex:none}
+.link{align-self:flex-start;background:none;border:0;padding:0 6px;min-height:44px;margin:-6px 0;color:var(--soft);text-decoration:underline;font-size:15px}
+#say{flex:none;max-height:72%;overflow-y:auto;background:var(--sheet);margin:0 -14px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;display:flex;flex-direction:column;gap:9px}
+.goal{font-size:19px;font-weight:700;line-height:1.25}
+.tiles{display:flex;flex-wrap:wrap;gap:7px}.tiles button{min-width:48px;padding:3px 11px;line-height:1.2;background:#fff}.tiles small{display:block;font-weight:400;font-size:15px}
+#line{min-height:54px;border-bottom:3px solid var(--line);padding-bottom:7px}#line button{background:#d9eef0;border-color:#8fc0c6}
+.bad{color:var(--warm);font-weight:700;font-size:16px}
+.note{border-left:6px solid var(--sea);background:var(--sheet);border-radius:8px;padding:8px 12px;font-size:16px}
+textarea{width:100%;font:17px/1.4 system-ui}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div id="live" role="status" style="position:absolute;left:-9999px"></div>
+<script>const SITE = { back: '' };</script>
+<script>// A line is words split by "/", each "characters pinyin". f = your friend's message, m = your reply.
+// no = a wrong tile, alt = other correct word orders (characters only).
+const CHATS = [
+  { id: 'hello', title: 'Say hello', lines: [
+    { f: '你好！ nǐ hǎo!/好久不见！ hǎojiǔ bú jiàn!', en: 'Hi! Long time no see!' },
+    { m: '好久不见！ hǎojiǔ bú jiàn!/你 nǐ/好 hǎo/吗？ ma?', en: 'Long time no see! How are you?', no: '呢 ne' },
+    { f: '我 wǒ/很 hěn/好， hǎo,/你 nǐ/呢？ ne?', en: 'I’m good, and you?' },
+    { m: '我 wǒ/也 yě/很 hěn/好， hǎo,/谢谢！ xièxie!', en: 'I’m good too, thanks!', no: '是 shì', alt: ['谢谢我也很好'] },
+    { f: '你 nǐ/最近 zuìjìn/忙 máng/吗？ ma?', en: 'Have you been busy lately?' },
+    { m: '我 wǒ/有点儿 yǒudiǎnr/忙。 máng.', en: 'I’m a bit busy.', no: '一点儿 yìdiǎnr' }],
+    send: { l: '你好！ nǐ hǎo!/好久不见！ hǎojiǔ bú jiàn!/你 nǐ/最近 zuìjìn/忙 máng/吗？ ma?', en: 'Hi! Long time no see! Have you been busy lately?' } },
+  { id: 'learning', title: 'I’m learning Chinese', lines: [
+    { f: '你 nǐ/在 zài/做 zuò/什么？ shénme?', en: 'What are you doing?' },
+    { m: '我 wǒ/在 zài/学 xué/中文。 Zhōngwén.', en: 'I’m studying Chinese.', no: '是 shì' },
+    { f: '真的 zhēnde/吗？ ma?/你的 nǐde/中文 Zhōngwén/很 hěn/好！ hǎo!', en: 'Really? Your Chinese is good!' },
+    { m: '谢谢！ xièxie!/我 wǒ/会 huì/说 shuō/一点儿 yìdiǎnr/中文。 Zhōngwén.', en: 'Thanks! I can speak a little Chinese.', no: '有点儿 yǒudiǎnr', alt: ['我会说一点儿中文谢谢'] },
+    { f: '我 wǒ/可以 kěyǐ/帮 bāng/你。 nǐ.', en: 'I can help you.' },
+    { m: '太好了！ tài hǎo le!/我 wǒ/可以 kěyǐ/用 yòng/中文 Zhōngwén/跟 gēn/你 nǐ/聊天儿 liáotiānr/吗？ ma?', en: 'Great! Can I chat with you in Chinese?', alt: ['太好了我可以跟你用中文聊天儿吗'] },
+    { f: '当然 dāngrán/可以！ kěyǐ!', en: 'Of course you can!' },
+    { m: '如果 rúguǒ/我 wǒ/说错了， shuōcuò le,/请 qǐng/告诉 gàosu/我。 wǒ.', en: 'If I say something wrong, please tell me.', no: '吗 ma', alt: ['请告诉我如果我说错了'] }],
+    send: { l: '我 wǒ/在 zài/学 xué/中文。 Zhōngwén./我 wǒ/可以 kěyǐ/用 yòng/中文 Zhōngwén/跟 gēn/你 nǐ/聊天儿 liáotiānr/吗？ ma?', en: 'I’m studying Chinese. Can I chat with you in Chinese?' } },
+  { id: 'stuck', title: 'Help, I’m lost', lines: [
+    { f: '周末 zhōumò/我们 wǒmen/去 qù/看 kàn/电影 diànyǐng/吧！ ba!', en: 'Let’s go see a movie this weekend!' },
+    { m: '不好意思， bù hǎoyìsi,/我 wǒ/没 méi/听懂。 tīngdǒng.', en: 'Sorry, I didn’t understand.', no: '不 bù', alt: ['我没听懂不好意思'] },
+    { f: '没关系！ méi guānxi!', en: 'No problem!' },
+    { m: '请 qǐng/再 zài/说 shuō/一遍。 yí biàn.', en: 'Please say it again.', no: '也 yě' },
+    { f: '周末 zhōumò/去 qù/看 kàn/电影， diànyǐng,/好 hǎo/吗？ ma?', en: 'Go see a movie this weekend, OK?' },
+    { m: '请 qǐng/说 shuō/慢 màn/一点儿。 yìdiǎnr.', en: 'Please speak a little slower.', no: '快 kuài', alt: ['请慢一点儿说'] },
+    { f: '周末， zhōumò,/看 kàn/电影。 diànyǐng.', en: 'Weekend, see a movie.' },
+    { m: '“周末” “zhōumò”/是 shì/什么 shénme/意思？ yìsi?', en: 'What does “zhōumò” mean?', no: '哪儿 nǎr' },
+    { f: '就是 jiùshì/星期六 xīngqīliù/和 hé/星期天。 xīngqītiān.', en: 'It’s Saturday and Sunday.' },
+    { m: '我 wǒ/懂了， dǒng le,/谢谢你！ xièxie nǐ!', en: 'I get it now, thank you!', no: '吗 ma', alt: ['谢谢你我懂了'] }],
+    send: { l: '“Weekend” “Weekend”/用 yòng/中文 Zhōngwén/怎么 zěnme/说？ shuō?', en: 'How do you say “weekend” in Chinese? (Swap in any English word.)' } },
+  { id: 'food', title: 'Have you eaten?', lines: [
+    { f: '你 nǐ/吃饭 chīfàn/了 le/吗？ ma?', en: 'Have you eaten?', tip: 'Friends often ask this as a warm hello.' },
+    { m: '我 wǒ/吃了， chī le,/你 nǐ/呢？ ne?', en: 'I’ve eaten, and you?', no: '吗 ma' },
+    { f: '还 hái/没有。 méiyǒu./你 nǐ/喜欢 xǐhuan/吃 chī/什么？ shénme?', en: 'Not yet. What do you like to eat?' },
+    { m: '我 wǒ/喜欢 xǐhuan/吃 chī/面条 miàntiáo/和 hé/饺子。 jiǎozi.', en: 'I like to eat noodles and dumplings.', no: '是 shì', alt: ['我喜欢吃饺子和面条'] },
+    { f: '我 wǒ/知道 zhīdào/一家 yì jiā/很 hěn/好 hǎo/的 de/饭馆。 fànguǎn.', en: 'I know a really good restaurant.' },
+    { m: '我们 wǒmen/一起 yìqǐ/去 qù/吧！ ba!', en: 'Let’s go together!', no: '吗 ma' },
+    { f: '好啊！ hǎo a!/你 nǐ/能 néng/吃 chī/辣的 là de/吗？ ma?', en: 'Sure! Can you eat spicy food?' },
+    { m: '能， néng,/但是 dànshì/不要 bú yào/太 tài/辣。 là.', en: 'Yes, but not too spicy.', no: '很 hěn' }],
+    send: { l: '你 nǐ/吃饭 chīfàn/了 le/吗？ ma?', en: 'Have you eaten? (A friendly hello)' } },
+  { id: 'plans', title: 'Plan a call', lines: [
+    { f: '你 nǐ/明天 míngtiān/有空 yǒu kòng/吗？ ma?', en: 'Are you free tomorrow?' },
+    { m: '我 wǒ/明天 míngtiān/下午 xiàwǔ/有空。 yǒu kòng.', en: 'I’m free tomorrow afternoon.', no: '是 shì', alt: ['明天下午我有空'] },
+    { f: '太好了！ tài hǎo le!/我们 wǒmen/打 dǎ/电话 diànhuà/吧。 ba.', en: 'Great! Let’s have a call.' },
+    { m: '好， hǎo,/我们 wǒmen/几点 jǐ diǎn/打 dǎ/电话？ diànhuà?', en: 'OK, what time shall we call?', no: '什么 shénme' },
+    { f: '三点， sān diǎn,/可以 kěyǐ/吗？ ma?', en: 'Three o’clock, OK?' },
+    { m: '三点 sān diǎn/可以， kěyǐ,/明天 míngtiān/聊！ liáo!', en: 'Three works. Talk tomorrow!', no: '昨天 zuótiān' }],
+    send: { l: '你 nǐ/周末 zhōumò/有空 yǒu kòng/吗？ ma?/我们 wǒmen/打 dǎ/电话 diànhuà/吧！ ba!', en: 'Are you free this weekend? Let’s have a call!' } },
+  { id: 'hawaii', title: 'News from Hawaii', lines: [
+    { f: '我 wǒ/刚 gāng/下班。 xiàbān.', en: 'I just got off work.' },
+    { m: '夏威夷 Xiàwēiyí/现在 xiànzài/几点？ jǐ diǎn?', en: 'What time is it in Hawaii now?', no: '什么 shénme', alt: ['现在夏威夷几点'] },
+    { f: '下午 xiàwǔ/五点。 wǔ diǎn./你那儿 nǐ nàr/呢？ ne?', en: 'Five in the afternoon. And where you are?' },
+    { m: '我这儿 wǒ zhèr/现在 xiànzài/是 shì/晚上。 wǎnshang.', en: 'It’s night here now.', no: '在 zài', alt: ['现在我这儿是晚上'] },
+    { f: '今天 jīntiān/天气 tiānqì/很 hěn/好， hǎo,/我 wǒ/想 xiǎng/去 qù/海边。 hǎibiān.', en: 'The weather is nice today. I want to go to the beach.' },
+    { m: '真好！ zhēn hǎo!/我 wǒ/很 hěn/想 xiǎng/夏威夷。 Xiàwēiyí.', en: 'How nice! I really miss Hawaii.', no: '去 qù' },
+    { f: '你 nǐ/什么时候 shénme shíhou/回来？ huílái?', en: 'When are you coming back?' },
+    { m: '我 wǒ/还 hái/不 bù/知道。 zhīdào.', en: 'I don’t know yet.', no: '没 méi' }],
+    send: { l: '夏威夷 Xiàwēiyí/今天 jīntiān/天气 tiānqì/怎么样？ zěnmeyàng?', en: 'How’s the weather in Hawaii today?' } },
+  { id: 'day', title: 'How was your day?', lines: [
+    { f: '你 nǐ/今天 jīntiān/怎么样？ zěnmeyàng?', en: 'How are you today?' },
+    { m: '我 wǒ/今天 jīntiān/有点儿 yǒudiǎnr/累。 lèi.', en: 'I’m a bit tired today.', no: '一点儿 yìdiǎnr', alt: ['今天我有点儿累'] },
+    { f: '怎么了？ zěnme le?/工作 gōngzuò/很 hěn/忙 máng/吗？ ma?', en: 'What’s up? Is work busy?' },
+    { m: '对， duì,/今天 jīntiān/工作 gōngzuò/很 hěn/多。 duō.', en: 'Yes, there’s a lot of work today.', no: '是 shì', alt: ['对工作今天很多'] },
+    { f: '辛苦了！ xīnkǔ le!/早点儿 zǎodiǎnr/休息。 xiūxi.', en: 'You’ve worked hard! Rest early.' },
+    { m: '谢谢你！ xièxie nǐ!/你 nǐ/今天 jīntiān/做了 zuò le/什么？ shénme?', en: 'Thank you! What did you do today?', no: '吗 ma', alt: ['谢谢你今天你做了什么'] },
+    { f: '我 wǒ/去了 qù le/海边， hǎibiān,/给 gěi/你 nǐ/看 kàn/照片！ zhàopiàn!', en: 'I went to the beach. Here are some photos!' },
+    { m: '海边 hǎibiān/真 zhēn/漂亮！ piàoliang!', en: 'The beach is really beautiful!', no: '是 shì' }],
+    send: { l: '你 nǐ/今天 jīntiān/怎么样？ zěnmeyàng?', en: 'How are you today?' } },
+  { id: 'bye', title: 'Say goodnight', lines: [
+    { f: '很 hěn/晚 wǎn/了， le,/我 wǒ/要 yào/睡觉 shuìjiào/了。 le.', en: 'It’s late. I’m going to sleep.' },
+    { m: '好的， hǎo de,/早点儿 zǎodiǎnr/休息。 xiūxi.', en: 'OK, get some rest.', no: '工作 gōngzuò' },
+    { f: '今天 jīntiān/聊得 liáo de/很 hěn/开心！ kāixīn!', en: 'I enjoyed our chat today!' },
+    { m: '我 wǒ/也 yě/很 hěn/开心。 kāixīn.', en: 'I’m happy too.', no: '是 shì' },
+    { f: '我们 wǒmen/下次 xià cì/再 zài/聊。 liáo.', en: 'Let’s chat again next time.' },
+    { m: '谢谢你 xièxie nǐ/帮 bāng/我 wǒ/学 xué/中文。 Zhōngwén.', en: 'Thank you for helping me learn Chinese.', no: '是 shì' },
+    { f: '不客气！ bú kèqi!/晚安！ wǎn’ān!', en: 'You’re welcome! Good night!' },
+    { m: '晚安， wǎn’ān,/明天 míngtiān/聊！ liáo!', en: 'Good night, talk tomorrow!', no: '昨天 zuótiān' }],
+    send: { l: '谢谢你 xièxie nǐ/帮 bāng/我 wǒ/学 xué/中文。 Zhōngwén./晚安！ wǎn’ān!', en: 'Thank you for helping me learn Chinese. Good night!' } }
+];
+const ASK = 'Hey! I’m learning Mandarin. Can I text you a line in Chinese now and then? Please correct me when I get it wrong.';
+const STUCK = [
+  { l: '不好意思， bù hǎoyìsi,/我 wǒ/没 méi/看懂。 kàndǒng.', en: 'Sorry, I didn’t understand your text.' },
+  { l: '不好意思， bù hǎoyìsi,/我 wǒ/没 méi/听懂。 tīngdǒng.', en: 'Sorry, I didn’t understand what you said.' },
+  { l: '请 qǐng/再 zài/说 shuō/一遍。 yí biàn.', en: 'Please say it again.' },
+  { l: '请 qǐng/说 shuō/慢 màn/一点儿。 yìdiǎnr.', en: 'Please speak a little slower.' },
+  { l: '这个 zhège/是 shì/什么 shénme/意思？ yìsi?', en: 'What does this mean?' },
+  { l: '我 wǒ/说得 shuō de/对 duì/吗？ ma?', en: 'Did I say that right?' },
+  { l: '请 qǐng/等 děng/一下。 yíxià.', en: 'One moment, please.' }
+];
+const words = l => l.split('/').map(w => { const i = w.indexOf(' '); return { hz: w.slice(0, i), py: w.slice(i + 1) }; });
+const bare = s => s.replace(/[，。！？“”,.!?]/g, '');
+const hanzi = l => words(l).map(w => w.hz).join('');
+const pinyin = l => words(l).map(w => w.py).join(' ').replace(/(^|[.!?] )(“?)(\p{Ll})/gu, (_, a, q, c) => a + q + c.toUpperCase());
+if (typeof module !== 'undefined') module.exports = { CHATS, STUCK, ASK, words, bare, hanzi, pinyin };
+</script>
+<script>{
+const $ = id => document.getElementById(id), $app = $('app'), KEY = 'text-back.v1', GAPS = [1, 3, 7, 14, 30];
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const day = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
+const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const PHRASES = CHATS.flatMap(c => c.lines.map((l, i) => l.m && { key: hanzi(l.m), line: l, before: c.lines[i - 1] }).filter(Boolean));
+
+/* ---------- saving ---------- */
+let S = { due: {}, done: {}, sent: {} }, canSave = true;
+const obj = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+function load() {
+  try {
+    const r = obj(JSON.parse(localStorage.getItem(KEY) || '{}')), n = { due: {}, done: {}, sent: {} };
+    for (const p of PHRASES) { const d = obj(obj(r.due)[p.key]); if (Number.isInteger(d.at) && Number.isInteger(d.step)) n.due[p.key] = { at: d.at, step: Math.min(GAPS.length - 1, Math.max(0, d.step)) }; }
+    for (const c of CHATS) for (const k of ['done', 'sent']) if (Number.isInteger(obj(r[k])[c.id])) n[k][c.id] = r[k][c.id];
+    S = n;
+  } catch (e) {}
+}
+function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); canSave = true; } catch (e) { canSave = false; } }
+const ready = () => PHRASES.filter(p => S.due[p.key] && S.due[p.key].at <= day()).sort((a, b) => S.due[a.key].at - S.due[b.key].at);
+function grade(key, ok) {
+  const d = S.due[key], early = d && d.at > day();
+  if (!ok) S.due[key] = { step: 0, at: day() + 1 };
+  else if (!d) S.due[key] = { step: 1, at: day() + GAPS[1] };
+  else if (!early) { const step = Math.min(GAPS.length - 1, d.step + 1); S.due[key] = { step, at: day() + GAPS[step] }; } // replaying a chat early changes nothing
+  save();
+}
+
+/* ---------- voice ---------- */
+let voice = null, looked = false;
+function pick() { const vs = speechSynthesis.getVoices(); if (vs.length) looked = true; voice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|TW/i.test(v.lang)) || null; }
+if ('speechSynthesis' in window) { pick(); speechSynthesis.onvoiceschanged = () => { const had = looked; pick(); if (!had && $app.dataset.at === 'home') home(); }; }
+function hush() { try { speechSynthesis.cancel(); } catch (e) {} }
+function say(l) { hush(); if (!('speechSynthesis' in window)) return; const u = new SpeechSynthesisUtterance(hanzi(l)); u.lang = 'zh-CN'; if (voice) u.voice = voice; u.rate = .8; speechSynthesis.speak(u); }
+
+/* ---------- copying a message ---------- */
+async function copy(text, box) {
+  try { await navigator.clipboard.writeText(text); box.innerHTML = '<p class="note">Copied. Paste it into Instagram or Messages.</p>'; }
+  catch (e) { box.innerHTML = '<p class="note">Copying was blocked. Select the text below instead.</p><textarea rows="2" readonly></textarea>'; const a = box.querySelector('textarea'); a.value = text; a.focus(); a.select(); }
+}
+const text3 = (l, en) => `<span class="py" lang="zh-Latn">${esc(pinyin(l))}</span><span class="hz" lang="zh-CN">${esc(hanzi(l))}</span>${en ? `<span class="en">${esc(en)}</span>` : ''}`;
+const card = p => `<div class="phrase"><div>${text3(p.l, p.en)}</div><div class="row"><button data-hear="${esc(p.l)}">Hear it</button><button data-copy="${esc(hanzi(p.l))}">Copy</button>${navigator.share ? `<button data-share="${esc(hanzi(p.l))}">Share</button>` : ''}</div><div class="out" role="status"></div></div>`;
+function wire() {
+  const all = (a, fn) => $app.querySelectorAll(`[${a}]`).forEach(b => b.onclick = () => fn(b, b.getAttribute(a)));
+  all('data-hear', (b, l) => say(l)); all('data-copy', (b, t) => copy(t, b.closest('.phrase').querySelector('.out')));
+  all('data-share', (b, t) => navigator.share({ text: t }).catch(e => { if (e.name !== 'AbortError') copy(t, b.closest('.phrase').querySelector('.out')); }));
+  all('data-go', (b, v) => { if (v === 'home') home(); else if (v === 'phrases') phrases(); else if (v === 'review') review(); else chat(CHATS.find(c => c.id === v)); });
+}
+function page(html, at) { hush(); $app.className = ''; $app.dataset.at = at; $app.innerHTML = html; wire(); scrollTo(0, 0); }
+
+/* ---------- pages ---------- */
+function home() {
+  const r = ready().length, next = CHATS.find(c => !S.done[c.id]), sent = Object.values(S.sent).reduce((a, b) => a + b, 0);
+  const big = r ? ['review', `Practise ${r} ${r === 1 ? 'reply' : 'replies'} again`] : next ? [next.id, `${next === CHATS[0] ? 'Start' : 'Next'}: ${next.title}`] : null;
+  page(`${SITE.back ? `<a href="${SITE.back}">All games</a>` : ''}<h1>Text Back</h1>
+  <p>Practise a short chat in Mandarin, then send one message to a real friend.</p>
+  ${looked && !voice ? '<p class="note">No Mandarin voice found on this device. You can still play by reading.</p>' : ''}${canSave ? '' : '<p class="note">This browser is not saving progress. Private browsing can cause that.</p>'}
+  ${big ? `<button class="main" data-go="${big[0]}">${big[1]}</button>` : '<p class="note">Nothing to repeat today. Send your friend a message instead.</p>'}
+  <button class="pick" data-go="phrases">Phrases to copy and send<small>${sent ? `${sent} sent` : ''}</small></button>
+  <section class="card"><h2>Chats</h2>${CHATS.map(c => `<button class="pick" data-go="${c.id}">${c.title}<small>${S.sent[c.id] ? 'Sent for real' : S.done[c.id] ? 'Practised' : ''}</small></button>`).join('')}</section>`, 'home');
+}
+function phrases() {
+  page(`<button data-go="home" style="align-self:flex-start">Back</button><h1>Phrases to send</h1>
+  <section class="card"><h2>Ask your friend first</h2><div class="phrase"><p>${ASK}</p><div class="row"><button data-copy="${esc(ASK)}">Copy</button>${navigator.share ? `<button data-share="${esc(ASK)}">Share</button>` : ''}</div><div class="out" role="status"></div></div></section>
+  <section class="card"><h2>When you’re stuck</h2>${STUCK.map(card).join('')}</section>
+  <section class="card"><h2>Start a chat</h2>${CHATS.map(c => card(c.send)).join('')}</section>
+  <section class="card"><h2>Good to know</h2><p>To type Chinese on iPhone, add a keyboard in Settings, General, Keyboard: Chinese (Simplified), Pinyin. Type <b>nihao</b> and pick 你好.</p><p>These use simplified characters and Mandarin. Ask which your friend uses, as some people read traditional characters or speak Cantonese.</p></section>`, 'phrases');
+}
+
+/* ---------- a chat ---------- */
+let R = null;
+const chat = c => begin({ title: c.title, lines: c.lines, chat: c });
+const review = () => begin({ title: 'Practise again', lines: ready().slice(0, 8).flatMap(p => [p.before, p.line]) });
+function begin(o) {
+  R = { ...o, i: 0, clean: 0, total: o.lines.filter(l => l.m).length, n: 0 };
+  hush(); $app.className = 'chat'; $app.dataset.at = 'chat';
+  $app.innerHTML = '<div class="top"><button id="leave">Leave</button><b id="count"></b></div><div id="thread"></div><section id="say"></section>';
+  $('leave').onclick = home; step();
+}
+function bubble(l) {
+  const t = $('thread'), b = document.createElement('button'), mine = !!l.m; b.className = `b ${mine ? 'm' : 'f'}`; b.innerHTML = text3(l.f || l.m, mine ? l.en : ''); b.onclick = () => say(l.f || l.m); t.append(b);
+  if (!mine) { const e = document.createElement('button'); e.className = 'link'; e.textContent = 'Show English'; e.onclick = () => { b.insertAdjacentHTML('beforeend', `<span class="en">${esc(l.en)}${l.tip ? ` (${esc(l.tip)})` : ''}</span>`); e.remove(); down(); }; t.append(e); }
+  down();
+}
+const down = () => { const t = $('thread'); if (t) t.scrollTop = t.scrollHeight; };
+function step() {
+  let heard = null;
+  while (R.i < R.lines.length && R.lines[R.i].f) { bubble(R.lines[R.i]); heard = R.lines[R.i].f; R.i++; }
+  if (heard) say(heard);
+  if (R.i >= R.lines.length) return finish();
+  const l = R.lines[R.i], w = words(l.m).map(x => ({ hz: bare(x.hz), py: x.py.replace(/[,.!?“”]/g, '') }));
+  R.n++; $('count').textContent = `Reply ${R.n} of ${R.total}`;
+  R.q = { l, tray: shuffle([...w, ...(l.no ? words(l.no) : [])]).map((x, id) => ({ ...x, id })), line: [], misses: 0, msg: '', shown: false, need: w.length };
+  compose();
+}
+function compose() {
+  const q = R.q, tile = x => `<button data-t="${x.id}">${esc(x.py)}<small lang="zh-CN">${esc(x.hz)}</small></button>`;
+  $('say').innerHTML = `<p class="goal">Reply: ${esc(q.l.en)}</p><div class="tiles" id="line" aria-label="Your reply">${q.line.map(tile).join('')}</div>
+  ${q.msg ? `<p class="bad" role="status">${q.msg}</p>` : ''}${q.shown ? `<p>${text3(q.l.m)}</p>` : ''}
+  <div class="tiles" id="tray" aria-label="Words">${q.tray.filter(x => !q.line.includes(x)).map(tile).join('')}</div>
+  <button class="main" id="send" ${q.line.length ? '' : 'disabled'}>Send</button>${q.misses > 1 && !q.shown ? '<button id="show">Show me the answer</button>' : ''}`;
+  $('tray').querySelectorAll('button').forEach(b => b.onclick = () => { q.line.push(q.tray.find(x => x.id === +b.dataset.t)); q.msg = ''; compose(); });
+  $('line').querySelectorAll('button').forEach(b => b.onclick = () => { q.line = q.line.filter(x => x.id !== +b.dataset.t); q.msg = ''; compose(); });
+  $('send').onclick = check; if ($('show')) $('show').onclick = () => { q.shown = true; q.line = []; q.msg = ''; say(q.l.m); compose(); };
+  down();
+}
+function check() {
+  const q = R.q, got = q.line.map(x => x.hz).join(''), right = [bare(hanzi(q.l.m)), ...(q.l.alt || [])];
+  if (!right.includes(got)) {
+    // Keep the words that start a correct reply and return the rest.
+    let keep = 0; q.line.reduce((s, x, i) => { s += x.hz; if (keep === i && right.some(r => r.startsWith(s))) keep = i + 1; return s; }, '');
+    const short = keep === q.line.length; q.misses++; q.line = q.line.slice(0, keep);
+    q.msg = short ? 'Good so far, but something is missing.' : keep ? 'The start is right. Try the rest again.' : 'Not quite. Try a different first word.'; compose(); return;
+  }
+  const ok = !q.misses; if (ok) R.clean++; grade(hanzi(q.l.m), ok); bubble(q.l); say(q.l.m); R.i++;
+  $('say').innerHTML = '<p class="goal">Now say it aloud.</p><div class="row"><button id="again">Hear it again</button></div><button class="main" id="next">Continue</button>';
+  $('again').onclick = () => say(q.l.m); $('next').onclick = step; $('live').textContent = 'Right.'; down();
+}
+function finish() {
+  const c = R.chat; if (c) { S.done[c.id] = (S.done[c.id] || 0) + 1; save(); }
+  const end = `<button class="main" id="end">${c ? 'Now send one for real' : 'Finish'}</button>`;
+  $('say').innerHTML = `<p class="goal">${R.clean} of ${R.total} right on the first try.</p><p class="soft">Missed replies come back tomorrow. The rest come back later.</p>${end}`; $('end').onclick = c ? () => real(c) : home; down();
+}
+function real(c) {
+  const first = !Object.keys(S.sent).length;
+  page(`<h1>Send one for real</h1><p>Copy this and send it to your friend. This app never sends anything itself.</p><section class="card">${card(c.send)}</section>
+  <button class="main" id="sent">I sent it</button><button data-go="home">Not today</button>${first ? '<button data-go="phrases">Ask your friend first, in English</button>' : ''}
+  <p class="soft">If the answer is hard to read on iPhone, press and hold the message to look for Translate. Try reading it yourself first.</p>`, 'real');
+  $('sent').onclick = () => { S.sent[c.id] = (S.sent[c.id] || 0) + 1; save(); home(); };
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) hush(); else if ($app.dataset.at === 'home') { load(); home(); } });
+addEventListener('pagehide', hush);
+load(); save(); home();
+}
+</script>
+</body>
+</html>
