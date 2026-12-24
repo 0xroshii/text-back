@@ -94,9 +94,9 @@ function step() {
   compose();
 }
 function compose() {
-  const q = R.q, tile = x => `<button data-t="${x.id}">${esc(x.py)}<small lang="zh-CN">${esc(x.hz)}</small></button>`;
+  const q = R.q, tile = x => `<button data-t="${x.id}">${esc(x.py)}<small lang="zh-CN">${esc(x.hz)}</small>${q.misses ? `<i>${esc(MEANS[x.hz])}</i>` : ''}</button>`;
   $('say').innerHTML = `<p class="goal">Reply: ${esc(q.l.en)}</p><div class="tiles" id="line" aria-label="Your reply">${q.line.map(tile).join('')}</div>
-  ${q.msg ? `<p class="bad" role="status">${q.msg}</p>` : ''}${q.shown ? `<p>${text3(q.l.m)}</p>` : ''}
+  ${q.msg ? `<p class="bad" role="status">${q.msg}</p>` : ''}${q.shown ? `<p>${text3(q.l.m, q.l.en)}</p>` : ''}
   <div class="tiles" id="tray" aria-label="Words">${q.tray.filter(x => !q.line.includes(x)).map(tile).join('')}</div>
   <button class="main" id="send" ${q.line.length ? '' : 'disabled'}>Send</button>${q.misses > 1 && !q.shown ? '<button id="show">Show me the answer</button>' : ''}`;
   $('tray').querySelectorAll('button').forEach(b => b.onclick = () => { q.line.push(q.tray.find(x => x.id === +b.dataset.t)); q.msg = ''; compose(); });

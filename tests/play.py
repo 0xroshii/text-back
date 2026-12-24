@@ -29,7 +29,7 @@ with sync_playwright() as p:
             for j,m in enumerate(d['m']):
                 fit(g,(d['id'],j));bad=k==1 and j in(0,2)
                 if k==1 and j==2:g.screenshot(path=shots/'long.png')
-                if k==1 and j==0:tap(g,'我');tap(g,'是');g.click('#send');g.get_by_text('The start is right').wait_for();assert g.locator('#line button').count()==1;g.screenshot(path=shots/'wrong.png');tap(g,'是');g.click('#send');g.click('#show');g.screenshot(path=shots/'shown.png');assert g.locator('#line button').count()==0
+                if k==1 and j==0:tap(g,'我');tap(g,'是');g.click('#send');g.get_by_text('The start is right').wait_for();assert g.locator('#line button').count()==1;g.screenshot(path=shots/'wrong.png');tap(g,'是');g.click('#send');g.click('#show');assert g.locator('#say p .en').inner_text()=='I’m studying Chinese.' and g.locator('#tray i').count()==5;fit(g,'shown');g.screenshot(path=shots/'shown.png');assert g.locator('#line button').count()==0
                 build(g,m,'wrong' if bad and j else 'right')
             g.get_by_text(f"{len(d['m'])-(2 if k==1 else 0)} of {len(d['m'])} right").wait_for();g.screenshot(path=shots/'end.png') if k==0 else None
             g.click('#end');fit(g,'real');g.screenshot(path=shots/'real.png') if k==0 else None
@@ -58,11 +58,11 @@ with sync_playwright() as p:
         for size in((320,568),(1280,800),(667,375)):
             c,g=ctx(b,size=size);D=data(g);fit(g,size);g.locator('[data-go=learning]').click()
             for m in D[1]['m'][:2]:build(g,m)
-            fit(g,size);g.screenshot(path=shots/f'long-{size[0]}.png');build(g,D[1]['m'][2]);g.click('#leave');g.locator('[data-go=phrases]').click();fit(g,size)
+            assert not g.locator('.tiles i').count();fit(g,size);tap(g,'吗');g.click('#send');tap(g,'你');g.click('#send');g.click('#show');assert g.locator('#tray i').count()==9;fit(g,size);assert g.evaluate("document.querySelector('#say').scrollHeight-document.querySelector('#say').clientHeight")<(1 if size[0]==1280 else 400);g.screenshot(path=shots/f'long-{size[0]}.png');build(g,D[1]['m'][2]);g.click('#leave');g.locator('[data-go=phrases]').click();fit(g,size)
         c,g=ctx(b,"Object.defineProperty(window,'localStorage',{get(){throw new Error('blocked')}});Object.defineProperty(navigator,'clipboard',{value:undefined});");g.get_by_text('not saving').wait_for();D=data(g);g.click('.main');[build(g,m) for m in D[0]['m']];g.click('#end');g.locator('[data-copy]').first.click();g.get_by_text('Copying was blocked').wait_for();assert g.locator('textarea').input_value()==D[0]['send'];g.click('#sent');g.get_by_text('Sent for real').wait_for()
         for bad in('5','null','{x','{"due":[1],"done":"x","sent":{"hello":"<img>"}}','{"due":{"我也很好，谢谢！":{"at":1,"step":99}}}'):
             c,g=ctx(b,f"localStorage.setItem('text-back.v1',{json.dumps(bad)})");g.locator('.main').click();g.locator('#send').wait_for()
         w=p.webkit.launch();c=w.new_context(**{k:v for k,v in p.devices['iPhone 13'].items() if k!='default_browser_type'});c.add_init_script("window.said=[];if(window.speechSynthesis)speechSynthesis.speak=u=>said.push(u.text)")
-        c.route(U+'**',lambda x:x.fulfill(path=r/'index.html',content_type='text/html') if x.request.url==U else x.fulfill(status=204));g=c.new_page();g.set_default_timeout(6000);g.on('pageerror',lambda e:errors.append('webkit '+str(e)));g.goto(U);D=data(g);fit(g,'iphone');g.locator('.main').click();[build(g,m) for m in D[0]['m']];g.click('#end');fit(g,'iphone real');g.screenshot(path=shots/'iphone.png')
+        c.route(U+'**',lambda x:x.fulfill(path=r/'index.html',content_type='text/html') if x.request.url==U else x.fulfill(status=204));g=c.new_page();g.set_default_timeout(6000);g.on('pageerror',lambda e:errors.append('webkit '+str(e)));g.goto(U);D=data(g);fit(g,'iphone');g.locator('.main').click();build(g,D[0]['m'][0]);tap(g,'是');g.click('#send');tap(g,'是');g.click('#send');g.click('#show');fit(g,'iphone shown');g.screenshot(path=shots/'iphone-shown.png');[build(g,m) for m in D[0]['m'][1:]];g.click('#end');fit(g,'iphone real');g.screenshot(path=shots/'iphone.png')
 assert not errors,errors
 print('PASS',part)

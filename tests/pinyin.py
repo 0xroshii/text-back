@@ -12,4 +12,6 @@ for hz,py,l,o in rows:
     for a in o.get('alt',[]):assert Counter(a)==tiles,('alt uses other words',a)
     g=clean(''.join(lazy_pinyin(re.sub(r'[^\u4e00-\u9fff]','',hz),style=Style.TONE)))
     if g!=clean(py).replace('weekend',''):print(hz,py,g,sep='  ')
+js="const c=require('./content.js');console.log(JSON.stringify(c.CHATS.flatMap(x=>x.lines.filter(l=>l.m)).flatMap(l=>[...c.words(l.m),...(l.no?c.words(l.no):[])]).map(w=>c.bare(w.hz)).filter(h=>!c.MEANS[h])))"
+missing=json.loads(subprocess.check_output(['node','-e',js],cwd=Path(__file__).parent.parent));assert not missing,('no English for',missing)
 print(len(rows),'lines checked')

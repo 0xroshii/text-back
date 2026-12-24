@@ -36,8 +36,10 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset
 #thread>*{flex:none}
 .link{align-self:flex-start;background:none;border:0;padding:0 6px;min-height:44px;margin:-6px 0;color:var(--soft);text-decoration:underline;font-size:15px}
 #say{flex:none;max-height:72%;overflow-y:auto;background:var(--sheet);margin:0 -14px;padding:12px 14px calc(12px + env(safe-area-inset-bottom));border-radius:20px 20px 0 0;display:flex;flex-direction:column;gap:9px}
+#send{position:sticky;bottom:0;flex:none}#send:disabled{opacity:1;background:#8fb5b6;border-color:#8fb5b6}
 .goal{font-size:19px;font-weight:700;line-height:1.25}
 .tiles{display:flex;flex-wrap:wrap;gap:7px}.tiles button{min-width:48px;padding:3px 11px;line-height:1.2;background:#fff}.tiles small{display:block;font-weight:400;font-size:15px}
+.tiles i{display:block;font-style:normal;font-weight:500;font-size:14px;color:var(--soft)}
 #line{min-height:54px;border-bottom:3px solid var(--line);padding-bottom:7px}#line button{background:#d9eef0;border-color:#8fc0c6}
 .bad{color:var(--warm);font-weight:700;font-size:16px}
 .note{border-left:6px solid var(--sea);background:var(--sheet);border-radius:8px;padding:8px 12px;font-size:16px}
@@ -140,11 +142,13 @@ const STUCK = [
   { l: '我 wǒ/说得 shuō de/对 duì/吗？ ma?', en: 'Did I say that right?' },
   { l: '请 qǐng/等 děng/一下。 yíxià.', en: 'One moment, please.' }
 ];
+// What each tile means, shown after a wrong try.
+const MEANS = Object.fromEntries('好久不见=long time no see|你=you|好=good|吗=(yes/no question)|呢=and …?|我=I, me|也=also|很=very|谢谢=thanks|是=am, is, are|有点儿=a bit (too)|忙=busy|一点儿=a little|在=at; doing now|学=study|中文=Chinese|会=can (learned)|说=say, speak|太好了=great!|可以=can, may|用=use, in|跟=with|聊天儿=chat|如果=if|说错了=said it wrong|请=please|告诉=tell|不好意思=sorry|没=didn’t|听懂=understand (hearing)|不=not|再=again|一遍=one time|慢=slow|快=fast|周末=weekend|什么=what|意思=meaning|哪儿=where|懂了=understand now|谢谢你=thank you|吃了=ate|喜欢=like|吃=eat|面条=noodles|和=and|饺子=dumplings|我们=we|一起=together|去=go|吧=let’s …|能=can|但是=but|不要=don’t want|太=too|辣=spicy|明天=tomorrow|下午=afternoon|有空=free|几点=what time|打=make (a call)|电话=phone call|三点=three o’clock|聊=chat|昨天=yesterday|夏威夷=Hawaii|现在=now|我这儿=here, where I am|晚上=night|真好=how nice|想=miss; want to|还=still, yet|知道=know|今天=today|累=tired|对=yes, right|工作=work|多=a lot|做了=did|海边=beach|真=really|漂亮=beautiful|好的=OK|早点儿=earlier|休息=rest|开心=happy|帮=help|晚安=good night'.split('|').map(x => x.split('=')));
 const words = l => l.split('/').map(w => { const i = w.indexOf(' '); return { hz: w.slice(0, i), py: w.slice(i + 1) }; });
 const bare = s => s.replace(/[，。！？“”,.!?]/g, '');
 const hanzi = l => words(l).map(w => w.hz).join('');
 const pinyin = l => words(l).map(w => w.py).join(' ').replace(/(^|[.!?] )(“?)(\p{Ll})/gu, (_, a, q, c) => a + q + c.toUpperCase());
-if (typeof module !== 'undefined') module.exports = { CHATS, STUCK, ASK, words, bare, hanzi, pinyin };
+if (typeof module !== 'undefined') module.exports = { MEANS, CHATS, STUCK, ASK, words, bare, hanzi, pinyin };
 </script>
 <script>{
 const $ = id => document.getElementById(id), $app = $('app'), KEY = 'text-back.v1', GAPS = [1, 3, 7, 14, 30];
@@ -242,9 +246,9 @@ function step() {
   compose();
 }
 function compose() {
-  const q = R.q, tile = x => `<button data-t="${x.id}">${esc(x.py)}<small lang="zh-CN">${esc(x.hz)}</small></button>`;
+  const q = R.q, tile = x => `<button data-t="${x.id}">${esc(x.py)}<small lang="zh-CN">${esc(x.hz)}</small>${q.misses ? `<i>${esc(MEANS[x.hz])}</i>` : ''}</button>`;
   $('say').innerHTML = `<p class="goal">Reply: ${esc(q.l.en)}</p><div class="tiles" id="line" aria-label="Your reply">${q.line.map(tile).join('')}</div>
-  ${q.msg ? `<p class="bad" role="status">${q.msg}</p>` : ''}${q.shown ? `<p>${text3(q.l.m)}</p>` : ''}
+  ${q.msg ? `<p class="bad" role="status">${q.msg}</p>` : ''}${q.shown ? `<p>${text3(q.l.m, q.l.en)}</p>` : ''}
   <div class="tiles" id="tray" aria-label="Words">${q.tray.filter(x => !q.line.includes(x)).map(tile).join('')}</div>
   <button class="main" id="send" ${q.line.length ? '' : 'disabled'}>Send</button>${q.misses > 1 && !q.shown ? '<button id="show">Show me the answer</button>' : ''}`;
   $('tray').querySelectorAll('button').forEach(b => b.onclick = () => { q.line.push(q.tray.find(x => x.id === +b.dataset.t)); q.msg = ''; compose(); });

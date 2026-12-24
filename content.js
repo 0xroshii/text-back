@@ -90,8 +90,10 @@ const STUCK = [
   { l: '我 wǒ/说得 shuō de/对 duì/吗？ ma?', en: 'Did I say that right?' },
   { l: '请 qǐng/等 děng/一下。 yíxià.', en: 'One moment, please.' }
 ];
+// What each tile means, shown after a wrong try.
+const MEANS = Object.fromEntries('好久不见=long time no see|你=you|好=good|吗=(yes/no question)|呢=and …?|我=I, me|也=also|很=very|谢谢=thanks|是=am, is, are|有点儿=a bit (too)|忙=busy|一点儿=a little|在=at; doing now|学=study|中文=Chinese|会=can (learned)|说=say, speak|太好了=great!|可以=can, may|用=use, in|跟=with|聊天儿=chat|如果=if|说错了=said it wrong|请=please|告诉=tell|不好意思=sorry|没=didn’t|听懂=understand (hearing)|不=not|再=again|一遍=one time|慢=slow|快=fast|周末=weekend|什么=what|意思=meaning|哪儿=where|懂了=understand now|谢谢你=thank you|吃了=ate|喜欢=like|吃=eat|面条=noodles|和=and|饺子=dumplings|我们=we|一起=together|去=go|吧=let’s …|能=can|但是=but|不要=don’t want|太=too|辣=spicy|明天=tomorrow|下午=afternoon|有空=free|几点=what time|打=make (a call)|电话=phone call|三点=three o’clock|聊=chat|昨天=yesterday|夏威夷=Hawaii|现在=now|我这儿=here, where I am|晚上=night|真好=how nice|想=miss; want to|还=still, yet|知道=know|今天=today|累=tired|对=yes, right|工作=work|多=a lot|做了=did|海边=beach|真=really|漂亮=beautiful|好的=OK|早点儿=earlier|休息=rest|开心=happy|帮=help|晚安=good night'.split('|').map(x => x.split('=')));
 const words = l => l.split('/').map(w => { const i = w.indexOf(' '); return { hz: w.slice(0, i), py: w.slice(i + 1) }; });
 const bare = s => s.replace(/[，。！？“”,.!?]/g, '');
 const hanzi = l => words(l).map(w => w.hz).join('');
 const pinyin = l => words(l).map(w => w.py).join(' ').replace(/(^|[.!?] )(“?)(\p{Ll})/gu, (_, a, q, c) => a + q + c.toUpperCase());
-if (typeof module !== 'undefined') module.exports = { CHATS, STUCK, ASK, words, bare, hanzi, pinyin };
+if (typeof module !== 'undefined') module.exports = { MEANS, CHATS, STUCK, ASK, words, bare, hanzi, pinyin };
