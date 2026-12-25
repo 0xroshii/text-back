@@ -3,7 +3,7 @@ from pathlib import Path
 r = Path(__file__).parent
 def page(back):
     s = (r/'app.html').read_text()
-    for mark, text in (('SITE', f"const SITE = {{ back: '{back}' }};"), ('CONTENT', (r/'content.js').read_text()), ('MAIN', (r/'main.js').read_text())):
+    for mark, text in (('SITE', f"const SITE = {{ back: '{back}' }};"), ('SHARED', (r/'shared.js').read_text()), ('CONTENT', (r/'content.js').read_text()), ('MAIN', (r/'main.js').read_text())):
         assert s.count(f'/*{mark}*/') == 1
         s = s.replace(f'/*{mark}*/', text)
     return s

@@ -1,7 +1,10 @@
 // A line is words split by "/", each "characters pinyin". f = your friend's message, m = your reply.
-// no = a wrong tile, alt = other correct word orders (characters only).
+// no = wrong tile(s) that test an English-speaker trap, alt = other correct word orders (characters only),
+// tip = a grammar hint shown after a wrong try. group = home-screen section. ch = Conversational Chinese Grammar
+// chapters the chat practises (1-18).
+const GROUPS = ['Starters', 'Everyday & Food', 'Roshi Life', 'Grammar Traps'];
 const CHATS = [
-  { id: 'hello', title: 'Say hello', lines: [
+  { id: 'hello', group: 'Starters', ch: [8, 11, 18], title: 'Say hello', lines: [
     { f: '你好！ nǐ hǎo!/好久不见！ hǎojiǔ bú jiàn!', en: 'Hi! Long time no see!' },
     { m: '好久不见！ hǎojiǔ bú jiàn!/你 nǐ/好 hǎo/吗？ ma?', en: 'Long time no see! How are you?', no: '呢 ne' },
     { f: '我 wǒ/很 hěn/好， hǎo,/你 nǐ/呢？ ne?', en: 'I’m good, and you?' },
@@ -9,7 +12,7 @@ const CHATS = [
     { f: '你 nǐ/最近 zuìjìn/忙 máng/吗？ ma?', en: 'Have you been busy lately?' },
     { m: '我 wǒ/有点儿 yǒudiǎnr/忙。 máng.', en: 'I’m a bit busy.', no: '一点儿 yìdiǎnr' }],
     send: { l: '你好！ nǐ hǎo!/好久不见！ hǎojiǔ bú jiàn!/你 nǐ/最近 zuìjìn/忙 máng/吗？ ma?', en: 'Hi! Long time no see! Have you been busy lately?' } },
-  { id: 'learning', title: 'I’m learning Chinese', lines: [
+  { id: 'learning', group: 'Starters', ch: [5, 13, 17], title: 'I’m learning Chinese', lines: [
     { f: '你 nǐ/在 zài/做 zuò/什么？ shénme?', en: 'What are you doing?' },
     { m: '我 wǒ/在 zài/学 xué/中文。 Zhōngwén.', en: 'I’m studying Chinese.', no: '是 shì' },
     { f: '真的 zhēnde/吗？ ma?/你的 nǐde/中文 Zhōngwén/很 hěn/好！ hǎo!', en: 'Really? Your Chinese is good!' },
@@ -19,7 +22,7 @@ const CHATS = [
     { f: '当然 dāngrán/可以！ kěyǐ!', en: 'Of course you can!' },
     { m: '如果 rúguǒ/我 wǒ/说错了， shuōcuò le,/请 qǐng/告诉 gàosu/我。 wǒ.', en: 'If I say something wrong, please tell me.', no: '吗 ma', alt: ['请告诉我如果我说错了'] }],
     send: { l: '我 wǒ/在 zài/学 xué/中文。 Zhōngwén./我 wǒ/可以 kěyǐ/用 yòng/中文 Zhōngwén/跟 gēn/你 nǐ/聊天儿 liáotiānr/吗？ ma?', en: 'I’m studying Chinese. Can I chat with you in Chinese?' } },
-  { id: 'stuck', title: 'Help, I’m lost', lines: [
+  { id: 'stuck', group: 'Starters', ch: [6, 11], title: 'Help, I’m lost', lines: [
     { f: '周末 zhōumò/我们 wǒmen/去 qù/看 kàn/电影 diànyǐng/吧！ ba!', en: 'Let’s go see a movie this weekend!' },
     { m: '不好意思， bù hǎoyìsi,/我 wǒ/没 méi/听懂。 tīngdǒng.', en: 'Sorry, I didn’t understand.', no: '不 bù', alt: ['我没听懂不好意思'] },
     { f: '没关系！ méi guānxi!', en: 'No problem!' },
@@ -31,7 +34,39 @@ const CHATS = [
     { f: '就是 jiùshì/星期六 xīngqīliù/和 hé/星期天。 xīngqītiān.', en: 'It’s Saturday and Sunday.' },
     { m: '我 wǒ/懂了， dǒng le,/谢谢你！ xièxie nǐ!', en: 'I get it now, thank you!', no: '吗 ma', alt: ['谢谢你我懂了'] }],
     send: { l: '“Weekend” “Weekend”/用 yòng/中文 Zhōngwén/怎么 zěnme/说？ shuō?', en: 'How do you say “weekend” in Chinese? (Swap in any English word.)' } },
-  { id: 'food', title: 'Have you eaten?', lines: [
+  { id: 'intro', group: 'Starters', ch: [4, 6, 11], title: 'Meet a new friend', lines: [
+    { f: '你好！ nǐ hǎo!/我 wǒ/叫 jiào/小林。 Xiǎo Lín./你 nǐ/是 shì/哪国人？ nǎ guó rén?', en: 'Hi! I’m Xiao Lin. Where are you from?' },
+    { m: '很 hěn/高兴 gāoxìng/认识 rènshi/你！ nǐ!/我 wǒ/是 shì/美国人。 Měiguó rén.', en: 'Nice to meet you! I’m American.', no: '在 zài', tip: '是 joins a noun to a noun.' },
+    { f: '你 nǐ/住 zhù/在 zài/哪儿？ nǎr?', en: 'Where do you live?' },
+    { m: '我 wǒ/住 zhù/在 zài/夏威夷。 Xiàwēiyí.', en: 'I live in Hawaii.', no: '是 shì' },
+    { f: '哇， wa,/夏威夷 Xiàwēiyí/很 hěn/漂亮！ piàoliang!', en: 'Wow, Hawaii is beautiful!' },
+    { m: '你 nǐ/去过 qù guo/夏威夷 Xiàwēiyí/吗？ ma?', en: 'Have you ever been to Hawaii?', no: '呢 ne' },
+    { f: '还 hái/没有， méiyǒu,/我 wǒ/很 hěn/想 xiǎng/去！ qù!', en: 'Not yet, I really want to go!' },
+    { m: '欢迎 huānyíng/你 nǐ/来 lái/玩儿！ wánr!', en: 'You’re welcome to come visit!', no: '去 qù' }],
+    send: { l: '你好！ nǐ hǎo!/很 hěn/高兴 gāoxìng/认识 rènshi/你！ nǐ!', en: 'Hi! Nice to meet you!' } },
+  { id: 'voice', group: 'Starters', ch: [6, 11, 18], title: 'A voice message I can’t follow', lines: [
+    { f: '我 wǒ/给 gěi/你 nǐ/发了 fā le/一条 yì tiáo/语音。 yǔyīn.', en: 'I sent you a voice message.' },
+    { m: '不好意思， bù hǎoyìsi,/我 wǒ/听不懂。 tīng bu dǒng.', en: 'Sorry, I can’t understand it.', no: '没 méi' },
+    { f: '没关系！ méi guānxi!/我 wǒ/说得 shuō de/太 tài/快 kuài/了。 le.', en: 'No problem! I talked too fast.' },
+    { m: '你 nǐ/可以 kěyǐ/说 shuō/慢 màn/一点 yìdiǎn/吗？ ma?', en: 'Could you speak a little slower?', no: '有点 yǒudiǎn', alt: ['你可以慢一点说吗'] },
+    { f: '好的。 hǎo de./明天 míngtiān/我们 wǒmen/去 qù/爬山。 páshān.', en: 'OK. Tomorrow we’re going hiking.' },
+    { m: '对不起， duìbuqǐ,/请 qǐng/再 zài/说 shuō/一遍。 yí biàn.', en: 'Sorry, please say it again.', no: '又 yòu', tip: '再 = again later. 又 = again, already happened.' },
+    { f: '明天， míngtiān,/去 qù/爬山。 páshān.', en: 'Tomorrow, go hiking.' },
+    { m: '这个 zhège/是 shì/什么 shénme/意思？ yìsi?', en: 'What does this mean?', no: '哪个 nǎge' },
+    { f: '爬山 páshān/就是 jiùshì/走路 zǒulù/上山。 shàng shān.', en: 'Páshān means walking up a mountain.' },
+    { m: '明白了！ míngbai le!/我们 wǒmen/几点 jǐ diǎn/出发？ chūfā?', en: 'Got it! What time do we leave?', no: '什么 shénme' }],
+    send: { l: '你 nǐ/可以 kěyǐ/说 shuō/慢 màn/一点 yìdiǎn/吗？ ma?', en: 'Could you speak a little slower?' } },
+  { id: 'wechat', group: 'Starters', ch: [9, 17, 18], title: 'Add me on WeChat', lines: [
+    { f: '我们 wǒmen/加 jiā/个 ge/微信 Wēixìn/吧！ ba!', en: 'Let’s add each other on WeChat!' },
+    { m: '好啊！ hǎo a!/我 wǒ/扫 sǎo/你。 nǐ.', en: 'Sure! I’ll scan your code.', no: '吗 ma' },
+    { f: '加好了。 jiā hǎo le./你的 nǐ de/头像 tóuxiàng/是 shì/一只 yì zhī/猫 māo/吗？ ma?', en: 'Added. Is your profile picture a cat?' },
+    { m: '是的， shì de,/那 nà/是 shì/我的 wǒ de/猫。 māo.', en: 'Yes, that’s my cat.', no: '我 wǒ', tip: 'Mandarin keeps 的 for “my”.' },
+    { f: '你 nǐ/会 huì/打 dǎ/中文 Zhōngwén/字 zì/吗？ ma?', en: 'Can you type Chinese characters?' },
+    { m: '会 huì/一点儿， yìdiǎnr,/但是 dànshì/我 wǒ/打 dǎ/得 de/很 hěn/慢。 màn.', en: 'A little, but I type slowly.', no: '地 de' },
+    { f: '没关系， méi guānxi,/发 fā/语音 yǔyīn/也 yě/可以。 kěyǐ.', en: 'No problem, voice messages are fine too.' },
+    { m: '太好了！ tài hǎo le!/我 wǒ/可以 kěyǐ/练习 liànxí/听力。 tīnglì.', en: 'Great! I can practise listening.', no: '是 shì' }],
+    send: { l: '我们 wǒmen/加 jiā/个 ge/微信 Wēixìn/吧！ ba!', en: 'Let’s add each other on WeChat!' } },
+  { id: 'food', group: 'Everyday & Food', ch: [7, 11, 18], title: 'Have you eaten?', lines: [
     { f: '你 nǐ/吃饭 chīfàn/了 le/吗？ ma?', en: 'Have you eaten?', tip: 'Friends often ask this as a warm hello.' },
     { m: '我 wǒ/吃了， chī le,/你 nǐ/呢？ ne?', en: 'I’ve eaten, and you?', no: '吗 ma' },
     { f: '还 hái/没有。 méiyǒu./你 nǐ/喜欢 xǐhuan/吃 chī/什么？ shénme?', en: 'Not yet. What do you like to eat?' },
@@ -41,7 +76,7 @@ const CHATS = [
     { f: '好啊！ hǎo a!/你 nǐ/能 néng/吃 chī/辣的 là de/吗？ ma?', en: 'Sure! Can you eat spicy food?' },
     { m: '能， néng,/但是 dànshì/不要 bú yào/太 tài/辣。 là.', en: 'Yes, but not too spicy.', no: '很 hěn' }],
     send: { l: '你 nǐ/吃饭 chīfàn/了 le/吗？ ma?', en: 'Have you eaten? (A friendly hello)' } },
-  { id: 'plans', title: 'Plan a call', lines: [
+  { id: 'plans', group: 'Everyday & Food', ch: [11, 18], title: 'Plan a call', lines: [
     { f: '你 nǐ/明天 míngtiān/有空 yǒu kòng/吗？ ma?', en: 'Are you free tomorrow?' },
     { m: '我 wǒ/明天 míngtiān/下午 xiàwǔ/有空。 yǒu kòng.', en: 'I’m free tomorrow afternoon.', no: '是 shì', alt: ['明天下午我有空'] },
     { f: '太好了！ tài hǎo le!/我们 wǒmen/打 dǎ/电话 diànhuà/吧。 ba.', en: 'Great! Let’s have a call.' },
@@ -49,17 +84,7 @@ const CHATS = [
     { f: '三点， sān diǎn,/可以 kěyǐ/吗？ ma?', en: 'Three o’clock, OK?' },
     { m: '三点 sān diǎn/可以， kěyǐ,/明天 míngtiān/聊！ liáo!', en: 'Three works. Talk tomorrow!', no: '昨天 zuótiān' }],
     send: { l: '你 nǐ/周末 zhōumò/有空 yǒu kòng/吗？ ma?/我们 wǒmen/打 dǎ/电话 diànhuà/吧！ ba!', en: 'Are you free this weekend? Let’s have a call!' } },
-  { id: 'hawaii', title: 'News from Hawaii', lines: [
-    { f: '我 wǒ/刚 gāng/下班。 xiàbān.', en: 'I just got off work.' },
-    { m: '夏威夷 Xiàwēiyí/现在 xiànzài/几点？ jǐ diǎn?', en: 'What time is it in Hawaii now?', no: '什么 shénme', alt: ['现在夏威夷几点'] },
-    { f: '下午 xiàwǔ/五点。 wǔ diǎn./你那儿 nǐ nàr/呢？ ne?', en: 'Five in the afternoon. And where you are?' },
-    { m: '我这儿 wǒ zhèr/现在 xiànzài/是 shì/晚上。 wǎnshang.', en: 'It’s night here now.', no: '在 zài', alt: ['现在我这儿是晚上'] },
-    { f: '今天 jīntiān/天气 tiānqì/很 hěn/好， hǎo,/我 wǒ/想 xiǎng/去 qù/海边。 hǎibiān.', en: 'The weather is nice today. I want to go to the beach.' },
-    { m: '真好！ zhēn hǎo!/我 wǒ/很 hěn/想 xiǎng/夏威夷。 Xiàwēiyí.', en: 'How nice! I really miss Hawaii.', no: '去 qù' },
-    { f: '你 nǐ/什么时候 shénme shíhou/回来？ huílái?', en: 'When are you coming back?' },
-    { m: '我 wǒ/还 hái/不 bù/知道。 zhīdào.', en: 'I don’t know yet.', no: '没 méi' }],
-    send: { l: '夏威夷 Xiàwēiyí/今天 jīntiān/天气 tiānqì/怎么样？ zěnmeyàng?', en: 'How’s the weather in Hawaii today?' } },
-  { id: 'day', title: 'How was your day?', lines: [
+  { id: 'day', group: 'Everyday & Food', ch: [7, 8], title: 'How was your day?', lines: [
     { f: '你 nǐ/今天 jīntiān/怎么样？ zěnmeyàng?', en: 'How are you today?' },
     { m: '我 wǒ/今天 jīntiān/有点儿 yǒudiǎnr/累。 lèi.', en: 'I’m a bit tired today.', no: '一点儿 yìdiǎnr', alt: ['今天我有点儿累'] },
     { f: '怎么了？ zěnme le?/工作 gōngzuò/很 hěn/忙 máng/吗？ ma?', en: 'What’s up? Is work busy?' },
@@ -69,7 +94,7 @@ const CHATS = [
     { f: '我 wǒ/去了 qù le/海边， hǎibiān,/给 gěi/你 nǐ/看 kàn/照片！ zhàopiàn!', en: 'I went to the beach. Here are some photos!' },
     { m: '海边 hǎibiān/真 zhēn/漂亮！ piàoliang!', en: 'The beach is really beautiful!', no: '是 shì' }],
     send: { l: '你 nǐ/今天 jīntiān/怎么样？ zěnmeyàng?', en: 'How are you today?' } },
-  { id: 'bye', title: 'Say goodnight', lines: [
+  { id: 'bye', group: 'Everyday & Food', ch: [7, 9], title: 'Say goodnight', lines: [
     { f: '很 hěn/晚 wǎn/了， le,/我 wǒ/要 yào/睡觉 shuìjiào/了。 le.', en: 'It’s late. I’m going to sleep.' },
     { m: '好的， hǎo de,/早点儿 zǎodiǎnr/休息。 xiūxi.', en: 'OK, get some rest.', no: '工作 gōngzuò' },
     { f: '今天 jīntiān/聊得 liáo de/很 hěn/开心！ kāixīn!', en: 'I enjoyed our chat today!' },
@@ -78,7 +103,159 @@ const CHATS = [
     { m: '谢谢你 xièxie nǐ/帮 bāng/我 wǒ/学 xué/中文。 Zhōngwén.', en: 'Thank you for helping me learn Chinese.', no: '是 shì' },
     { f: '不客气！ bú kèqi!/晚安！ wǎn’ān!', en: 'You’re welcome! Good night!' },
     { m: '晚安， wǎn’ān,/明天 míngtiān/聊！ liáo!', en: 'Good night, talk tomorrow!', no: '昨天 zuótiān' }],
-    send: { l: '谢谢你 xièxie nǐ/帮 bāng/我 wǒ/学 xué/中文。 Zhōngwén./晚安！ wǎn’ān!', en: 'Thank you for helping me learn Chinese. Good night!' } }
+    send: { l: '谢谢你 xièxie nǐ/帮 bāng/我 wǒ/学 xué/中文。 Zhōngwén./晚安！ wǎn’ān!', en: 'Thank you for helping me learn Chinese. Good night!' } },
+  { id: 'boba', group: 'Everyday & Food', ch: [3, 15, 18], title: 'Bubble tea run', lines: [
+    { f: '我 wǒ/在 zài/奶茶店。 nǎichá diàn./你 nǐ/要 yào/喝 hē/什么？ shénme?', en: 'I’m at the bubble tea shop. What do you want to drink?' },
+    { m: '请 qǐng/给 gěi/我 wǒ/两 liǎng/杯 bēi/奶茶。 nǎichá.', en: 'Please get me two milk teas.', no: '二 èr/要 yào', tip: 'Use 两 before a measure word. No 要 inside 请给我.' },
+    { f: '要 yào/冰的 bīng de/还是 háishi/热的？ rè de?', en: 'Iced or hot?' },
+    { m: '冰的， bīng de,/少 shǎo/糖， táng,/谢谢！ xièxie!', en: 'Iced, less sugar, thanks!', no: '多 duō' },
+    { f: '你 nǐ/还 hái/要 yào/别的 bié de/吗？ ma?/可乐 kělè/要不要？ yào bu yào?', en: 'Anything else? Do you want a Coke?' },
+    { m: '不要 bú yào/可乐。 kělè./我 wǒ/想 xiǎng/要 yào/一个 yí ge/巧克力 qiǎokèlì/冰淇淋。 bīngqílín.', en: 'No Coke. I’d like a chocolate ice cream.', no: '是 shì', alt: ['我想要一个巧克力冰淇淋不要可乐'] },
+    { f: '一共 yígòng/六十 liùshí/块。 kuài./这家 zhè jiā/的 de/奶茶 nǎichá/很 hěn/好喝 hǎohē/哦！ o!', en: 'Sixty kuai altogether. This shop’s milk tea is really good!' },
+    { m: '又 yòu/便宜 piányi/又 yòu/好喝！ hǎohē!/我 wǒ/用 yòng/微信 Wēixìn/给 gěi/你 nǐ/钱。 qián.', en: 'Cheap and tasty! I’ll pay you on WeChat.', no: '很 hěn', tip: '又 A 又 B = both A and B.' }],
+    send: { l: '请 qǐng/给 gěi/我 wǒ/两 liǎng/杯 bēi/奶茶。 nǎichá.', en: 'Please get me two milk teas.' } },
+  { id: 'weekend', group: 'Everyday & Food', ch: [5, 10, 11, 13], title: 'How was your weekend?', lines: [
+    { f: '你 nǐ/周末 zhōumò/做了 zuò le/什么？ shénme?', en: 'What did you do on the weekend?' },
+    { m: '我 wǒ/星期六 xīngqīliù/在家 zài jiā/看了 kàn le/一个 yí ge/电影。 diànyǐng.', en: 'On Saturday I watched a movie at home.', no: '是 shì', alt: ['星期六我在家看了一个电影'], tip: 'Order: who, when, where, then the action.' },
+    { f: '好看 hǎokàn/吗？ ma?', en: 'Was it good?' },
+    { m: '很 hěn/好看， hǎokàn,/但是 dànshì/有点儿 yǒudiǎnr/长。 cháng.', en: 'Really good, but a bit long.', no: '一点儿 yìdiǎnr', tip: '有点儿 + adjective = a bit too (a complaint).' },
+    { f: '星期天 xīngqītiān/呢？ ne?/你 nǐ/有没有 yǒu méiyǒu/出去？ chūqù?', en: 'And Sunday? Did you go out?' },
+    { m: '没有， méiyǒu,/我 wǒ/没 méi/出去。 chūqù.', en: 'No, I didn’t go out.', no: '不 bù', tip: '没 for what didn’t happen. 不 for habits and plans.' },
+    { f: '下个 xià ge/周末 zhōumò/你 nǐ/想 xiǎng/去 qù/海边 hǎibiān/还是 háishi/去 qù/爬山？ páshān?', en: 'Next weekend, do you want to go to the beach or hiking?' },
+    { m: '海边 hǎibiān/或者 huòzhě/爬山 páshān/都 dōu/可以。 kěyǐ.', en: 'The beach or hiking, either is fine.', no: '还是 háishi', alt: ['爬山或者海边都可以'], tip: '还是 = “or” in questions. 或者 = “or” in statements.' }],
+    send: { l: '你 nǐ/周末 zhōumò/做了 zuò le/什么？ shénme?', en: 'What did you do on the weekend?' } },
+  { id: 'hawaii', group: 'Roshi Life', ch: [8, 10], title: 'News from Hawaii', lines: [
+    { f: '我 wǒ/刚 gāng/下班。 xiàbān.', en: 'I just got off work.' },
+    { m: '夏威夷 Xiàwēiyí/现在 xiànzài/几点？ jǐ diǎn?', en: 'What time is it in Hawaii now?', no: '什么 shénme', alt: ['现在夏威夷几点'] },
+    { f: '下午 xiàwǔ/五点。 wǔ diǎn./你那儿 nǐ nàr/呢？ ne?', en: 'Five in the afternoon. And where you are?' },
+    { m: '我这儿 wǒ zhèr/现在 xiànzài/是 shì/晚上。 wǎnshang.', en: 'It’s night here now.', no: '在 zài', alt: ['现在我这儿是晚上'] },
+    { f: '今天 jīntiān/天气 tiānqì/很 hěn/好， hǎo,/我 wǒ/想 xiǎng/去 qù/海边。 hǎibiān.', en: 'The weather is nice today. I want to go to the beach.' },
+    { m: '真好！ zhēn hǎo!/我 wǒ/很 hěn/想 xiǎng/夏威夷。 Xiàwēiyí.', en: 'How nice! I really miss Hawaii.', no: '去 qù' },
+    { f: '你 nǐ/什么时候 shénme shíhou/回来？ huílái?', en: 'When are you coming back?' },
+    { m: '我 wǒ/还 hái/不 bù/知道。 zhīdào.', en: 'I don’t know yet.', no: '没 méi' }],
+    send: { l: '夏威夷 Xiàwēiyí/今天 jīntiān/天气 tiānqì/怎么样？ zěnmeyàng?', en: 'How’s the weather in Hawaii today?' } },
+  { id: 'pets', group: 'Roshi Life', ch: [2, 3], title: 'Cat photos', lines: [
+    { f: '你 nǐ/有 yǒu/宠物 chǒngwù/吗？ ma?', en: 'Do you have pets?' },
+    { m: '有， yǒu,/我 wǒ/有 yǒu/两 liǎng/只 zhī/猫。 māo.', en: 'Yes, I have two cats.', no: '二 èr', tip: '两 before a measure word like 只.' },
+    { f: '给 gěi/我 wǒ/看看！ kànkan!', en: 'Show me!' },
+    { m: '这只 zhè zhī/是 shì/哥哥， gēge,/那只 nà zhī/是 shì/妹妹。 mèimei.', en: 'This one is the big brother, that one is the little sister.', no: '这个 zhège', alt: ['那只是妹妹这只是哥哥'], tip: '只 is the measure word for animals.' },
+    { f: '哇！ wa!/你的 nǐ de/猫 māo/很 hěn/可爱！ kě’ài!', en: 'Wow! Your cats are so cute!' },
+    { m: '谢谢！ xièxie!/它们 tāmen/很 hěn/可爱， kě’ài,/也 yě/很 hěn/懒。 lǎn.', en: 'Thanks! They’re cute, and very lazy too.', no: '多 duō', tip: '很可爱 = cute. 很多 = many. No 多 here.' },
+    { f: '我 wǒ/也 yě/很 hěn/喜欢 xǐhuan/猫！ māo!', en: 'I really like cats too!' },
+    { m: '我的 wǒ de/朋友 péngyou/有 yǒu/很多 hěn duō/猫， māo,/十只！ shí zhī!', en: 'My friend has lots of cats, ten!', no: '四只 sì zhī', tip: '十 shí rises. 四 sì falls.' },
+    { f: '那 nà/你 nǐ/喜欢 xǐhuan/狗 gǒu/吗？ ma?', en: 'So do you like dogs?' },
+    { m: '喜欢， xǐhuan,/但是 dànshì/我 wǒ/没有 méiyǒu/狗。 gǒu.', en: 'I do, but I don’t have a dog.', no: '不 bù', tip: '有 always takes 没: 没有.' }],
+    send: { l: '我 wǒ/有 yǒu/两 liǎng/只 zhī/猫， māo,/很 hěn/可爱！ kě’ài!', en: 'I have two cats. They’re so cute!' } },
+  { id: 'trading', group: 'Roshi Life', ch: [7, 11, 13, 14], title: 'Market day', lines: [
+    { f: '你 nǐ/今天 jīntiān/炒股 chǎogǔ/了 le/吗？ ma?', en: 'Did you trade stocks today?' },
+    { m: '炒了， chǎo le,/我 wǒ/做 zuò/日内交易。 rìnèi jiāoyì.', en: 'Yes, I day trade.', no: '是 shì' },
+    { f: '赚钱 zhuànqián/了 le/吗？ ma?', en: 'Did you make money?' },
+    { m: '今天 jīntiān/赚了 zhuàn le/一点儿 yìdiǎnr/钱。 qián.', en: 'I made a little money today.', no: '有点儿 yǒudiǎnr', tip: '一点儿 + noun = a little of it.' },
+    { f: '太好了！ tài hǎo le!/你 nǐ/几点 jǐ diǎn/起床？ qǐchuáng?', en: 'Great! What time do you get up?' },
+    { m: '我 wǒ/早上 zǎoshang/四点 sì diǎn/就 jiù/起床 qǐchuáng/了。 le.', en: 'I was already up at 4 in the morning.', no: '才 cái', tip: '就 = early or easy. 才 = late or hard.' },
+    { f: '这么 zhème/早！ zǎo!/你 nǐ/不 bú/累 lèi/吗？ ma?', en: 'So early! Aren’t you tired?' },
+    { m: '有点儿 yǒudiǎnr/累， lèi,/因为 yīnwèi/我 wǒ/昨天 zuótiān/十二点 shí’èr diǎn/才 cái/睡觉。 shuìjiào.', en: 'A bit tired, because I only went to bed at 12 last night.', no: '就 jiù' },
+    { f: '今天 jīntiān/比特币 bǐtèbì/涨了 zhǎng le/还是 háishi/跌了？ diē le?', en: 'Did Bitcoin go up or down today?' },
+    { m: '虽然 suīrán/涨了， zhǎng le,/但是 dànshì/我 wǒ/没 méi/买。 mǎi.', en: 'It went up, but I didn’t buy.', no: '不 bù' }],
+    send: { l: '你 nǐ/今天 jīntiān/炒股 chǎogǔ/了 le/吗？ ma?', en: 'Did you trade stocks today?' } },
+  { id: 'delivery', group: 'Roshi Life', ch: [6, 16], title: 'Your food is here', lines: [
+    { f: '你好， nǐ hǎo,/我的 wǒ de/外卖 wàimài/到了 dào le/吗？ ma?', en: 'Hi, is my food delivery here yet?' },
+    { m: '快 kuài/到了， dào le,/我 wǒ/在 zài/路上。 lùshang.', en: 'Almost there, I’m on the way.', no: '是 shì' },
+    { f: '好的， hǎo de,/我 wǒ/住 zhù/在 zài/三楼。 sān lóu.', en: 'OK, I live on the third floor.' },
+    { m: '不好意思， bù hǎoyìsi,/我 wǒ/找不到 zhǎo bu dào/你家。 nǐ jiā.', en: 'Sorry, I can’t find your place.', no: '没 méi' },
+    { f: '我 wǒ/下去 xiàqù/拿 ná/吧。 ba.', en: 'I’ll come down and get it.' },
+    { m: '不用， bú yòng,/我 wǒ/找到 zhǎodào/了！ le!', en: 'No need, I found it!', no: '找 zhǎo', tip: '找 = look for. 找到 = find.' },
+    { f: '你 nǐ/放 fàng/在 zài/哪儿 nǎr/了？ le?', en: 'Where did you put it?' },
+    { m: '我 wǒ/把 bǎ/外卖 wàimài/放在 fàng zài/门口 ménkǒu/了。 le.', en: 'I put your food by the door.', no: '给 gěi' },
+    { f: '谢谢！ xièxie!/辛苦了！ xīnkǔ le!', en: 'Thanks! You worked hard!' },
+    { m: '不客气， bú kèqi,/祝 zhù/你 nǐ/吃 chī/得 de/开心！ kāixīn!', en: 'You’re welcome, enjoy your meal!', no: '地 de' }],
+    send: { l: '我 wǒ/把 bǎ/外卖 wàimài/放在 fàng zài/门口 ménkǒu/了。 le.', en: 'I put your food by the door.' } },
+  { id: 'tech', group: 'Roshi Life', ch: [1, 5, 12, 15], title: 'What do you do?', lines: [
+    { f: '你 nǐ/在 zài/做 zuò/什么 shénme/工作？ gōngzuò?', en: 'What kind of work do you do?' },
+    { m: '我 wǒ/在 zài/做 zuò/一个 yí ge/人工智能 réngōng zhìnéng/项目。 xiàngmù.', en: 'I’m working on an AI project.', no: '是 shì', tip: '在 + verb = doing it now. No 是.' },
+    { f: '好 hǎo/厉害！ lìhai!/难 nán/不 bu/难？ nán?', en: 'Impressive! Is it hard?' },
+    { m: '有点儿 yǒudiǎnr/难， nán,/但是 dànshì/很 hěn/有意思。 yǒu yìsi.', en: 'A bit hard, but really interesting.', no: '一点儿 yìdiǎnr' },
+    { f: '你 nǐ/每天 měitiān/用 yòng/电脑 diànnǎo/工作 gōngzuò/吗？ ma?', en: 'Do you work on a computer every day?' },
+    { m: '对， duì,/我 wǒ/每天 měitiān/在家 zài jiā/用 yòng/电脑 diànnǎo/写 xiě/代码。 dàimǎ.', en: 'Yes, every day I write code on my computer at home.', no: '是 shì', alt: ['对每天我在家用电脑写代码'], tip: 'Who, when, where, how, then the action.' },
+    { f: '这 zhè/是 shì/你 nǐ/新 xīn/买 mǎi/的 de/手机 shǒujī/吗？ ma?', en: 'Is this the phone you just bought?' },
+    { m: '是， shì,/这 zhè/是 shì/我 wǒ/昨天 zuótiān/买 mǎi/的 de/手机。 shǒujī.', en: 'Yes, this is the phone I bought yesterday.', no: '地 de', tip: 'Describe first, then 的, then the noun.' },
+    { f: '你的 nǐ de/中文 Zhōngwén/越来越 yuè lái yuè/好 hǎo/了！ le!/你 nǐ/一边 yìbiān/工作 gōngzuò/一边 yìbiān/学 xué/吗？ ma?', en: 'Your Chinese keeps getting better! Do you study while you work?' },
+    { m: '对！ duì!/我 wǒ/一边 yìbiān/工作 gōngzuò/一边 yìbiān/学 xué/中文。 Zhōngwén.', en: 'Yes! I study Chinese while I work.', no: '又 yòu', alt: ['对我一边学中文一边工作'] }],
+    send: { l: '我 wǒ/每天 měitiān/在家 zài jiā/用 yòng/电脑 diànnǎo/写 xiě/代码。 dàimǎ.', en: 'Every day I write code on my computer at home.' } },
+  { id: 'a-bit', group: 'Grammar Traps', ch: [2, 3, 8], title: 'Shoe shopping: 有点儿 or 一点儿?', lines: [
+    { f: '这 zhè/双 shuāng/鞋 xié/怎么样？ zěnmeyàng?', en: 'How are these shoes?' },
+    { m: '很 hěn/好看， hǎokàn,/但是 dànshì/有点儿 yǒudiǎnr/贵。 guì.', en: 'Nice, but a bit expensive.', no: '一点儿 yìdiǎnr', tip: '有点儿 goes before the adjective: a bit too.' },
+    { f: '那 nà/双 shuāng/便宜， piányi,/但是 dànshì/有点儿 yǒudiǎnr/小。 xiǎo.', en: 'That pair is cheaper, but a bit small.' },
+    { m: '有没有 yǒu méiyǒu/大 dà/一点儿 yìdiǎnr/的？ de?', en: 'Do you have a slightly bigger one?', no: '有点儿 yǒudiǎnr', tip: '一点儿 goes after the adjective: a bit more.' },
+    { f: '有， yǒu,/你 nǐ/试试 shìshi/这 zhè/双。 shuāng.', en: 'Yes, try this pair.' },
+    { m: '这双 zhè shuāng/很 hěn/舒服！ shūfu!/可以 kěyǐ/便宜 piányi/一点儿 yìdiǎnr/吗？ ma?', en: 'These are comfy! Can you make it a bit cheaper?', no: '有点儿 yǒudiǎnr' },
+    { f: '好吧， hǎo ba,/给 gěi/你 nǐ/便宜 piányi/二十 èrshí/块。 kuài.', en: 'OK, I’ll take twenty kuai off.' },
+    { m: '太好了！ tài hǎo le!/我 wǒ/买 mǎi/两 liǎng/双。 shuāng.', en: 'Great! I’ll buy two pairs.', no: '二 èr' }],
+    send: { l: '可以 kěyǐ/便宜 piányi/一点儿 yìdiǎnr/吗？ ma?', en: 'Can you make it a bit cheaper?' } },
+  { id: 'not', group: 'Grammar Traps', ch: [5, 8, 11], title: 'Gym excuses: 不 or 没?', lines: [
+    { f: '你 nǐ/喝 hē/咖啡 kāfēi/吗？ ma?', en: 'Do you drink coffee?' },
+    { m: '我 wǒ/不 bù/喝 hē/咖啡， kāfēi,/我 wǒ/喝 hē/茶。 chá.', en: 'I don’t drink coffee, I drink tea.', no: '没 méi', tip: '不 for habits and choices.' },
+    { f: '你 nǐ/昨天 zuótiān/去 qù/健身房 jiànshēnfáng/了 le/吗？ ma?', en: 'Did you go to the gym yesterday?' },
+    { m: '没 méi/去， qù,/昨天 zuótiān/下雨 xiàyǔ/了。 le.', en: 'I didn’t go. It rained yesterday.', no: '不 bù', tip: '没 for things that didn’t happen.' },
+    { f: '那 nà/明天 míngtiān/去 qù/不 bu/去？ qù?', en: 'So are you going tomorrow?' },
+    { m: '明天 míngtiān/我 wǒ/不 bú/去， qù,/我 wǒ/要 yào/工作。 gōngzuò.', en: 'I’m not going tomorrow, I have to work.', no: '没 méi', alt: ['我明天不去我要工作'] },
+    { f: '你 nǐ/吃过 chī guo/臭豆腐 chòu dòufu/吗？ ma?', en: 'Have you ever eaten stinky tofu?' },
+    { m: '我 wǒ/没 méi/吃过， chī guo,/我 wǒ/不 bù/敢！ gǎn!', en: 'I’ve never had it. I don’t dare!', no: '是 shì' },
+    { f: '你 nǐ/怎么 zěnme/了？ le?/不 bù/舒服 shūfu/吗？ ma?', en: 'What’s wrong? Not feeling well?' },
+    { m: '我 wǒ/今天 jīntiān/非常 fēicháng/不 bù/舒服。 shūfu.', en: 'I feel really unwell today.', no: '很多 hěn duō', alt: ['今天我非常不舒服'], tip: '非常 comes before 不.' }],
+    send: { l: '我 wǒ/今天 jīntiān/不 bú/去 qù/健身房 jiànshēnfáng/了。 le.', en: 'I’m not going to the gym today after all.' } },
+  { id: 'de', group: 'Grammar Traps', ch: [9, 3], title: 'Karaoke night: 的, 地 or 得?', lines: [
+    { f: '你 nǐ/昨天 zuótiān/去 qù/唱歌 chànggē/了 le/吗？ ma?', en: 'Did you go singing yesterday?' },
+    { m: '去了！ qù le!/我的 wǒ de/朋友 péngyou/唱 chàng/得 de/很 hěn/好。 hǎo.', en: 'Yes! My friend sings really well.', no: '地 de', tip: 'Verb + 得 + how well.' },
+    { f: '你 nǐ/呢？ ne?/你 nǐ/唱得 chàng de/怎么样？ zěnmeyàng?', en: 'And you? How do you sing?' },
+    { m: '我 wǒ/唱 chàng/得 de/不 bù/好， hǎo,/但是 dànshì/很 hěn/开心。 kāixīn.', en: 'I don’t sing well, but I had fun.', no: '的 de' },
+    { f: '你 nǐ/唱了 chàng le/什么 shénme/歌？ gē?', en: 'What song did you sing?' },
+    { m: '我 wǒ/唱了 chàng le/一首 yì shǒu/很 hěn/有名 yǒumíng/的 de/歌。 gē.', en: 'I sang a very famous song.', no: '得 de', tip: 'Describe + 的 + noun.' },
+    { f: '下次 xià cì/我 wǒ/也 yě/要 yào/去！ qù!', en: 'I want to come next time!' },
+    { m: '好！ hǎo!/我们 wǒmen/一起 yìqǐ/开心 kāixīn/地 de/唱！ chàng!', en: 'OK! Let’s sing happily together!', no: '得 de', tip: 'How + 地 + verb.' }],
+    send: { l: '我们 wǒmen/下次 xià cì/一起 yìqǐ/去 qù/唱歌 chànggē/吧！ ba!', en: 'Let’s go singing together next time!' } },
+  { id: 'le', group: 'Grammar Traps', ch: [5, 7], title: 'Where does 了 go?', lines: [
+    { f: '你 nǐ/还 hái/喝 hē/酒 jiǔ/吗？ ma?', en: 'Do you still drink?' },
+    { m: '我 wǒ/不 bù/喝酒 hē jiǔ/了。 le.', en: 'I don’t drink anymore.', no: '没 méi', tip: '了 at the end = something changed.' },
+    { f: '外面 wàimiàn/天气 tiānqì/怎么样？ zěnmeyàng?', en: 'How’s the weather outside?' },
+    { m: '下雨 xiàyǔ/了！ le!/天气 tiānqì/冷 lěng/了。 le.', en: 'It’s started raining! It got cold.', no: '是 shì' },
+    { f: '你 nǐ/学 xué/中文 Zhōngwén/多久 duōjiǔ/了？ le?', en: 'How long have you been learning Chinese?' },
+    { m: '我 wǒ/学了 xué le/两个 liǎng ge/月 yuè/了。 le.', en: 'I’ve been learning for two months now.', no: '二个 èr ge', tip: 'Two 了 = done so far, and still going.' },
+    { f: '你 nǐ/明天 míngtiān/几点 jǐ diǎn/走？ zǒu?', en: 'What time are you leaving tomorrow?' },
+    { m: '我 wǒ/吃了 chī le/早饭 zǎofàn/就 jiù/走。 zǒu.', en: 'I’ll leave right after breakfast.', no: '过 guo', tip: 'Verb + 了 can mean “once I’ve done it”.' }],
+    send: { l: '我 wǒ/学了 xué le/两个 liǎng ge/月 yuè/中文 Zhōngwén/了！ le!', en: 'I’ve been learning Chinese for two months now!' } },
+  { id: 'ba', group: 'Grammar Traps', ch: [6, 11, 16], title: 'Lost keys: using 把', lines: [
+    { f: '你 nǐ/出门 chūmén/了 le/吗？ ma?', en: 'Have you left yet?' },
+    { m: '还没， hái méi,/我 wǒ/找不到 zhǎo bu dào/钥匙。 yàoshi.', en: 'Not yet, I can’t find my keys.', no: '没 méi' },
+    { f: '你 nǐ/是不是 shì bu shì/把 bǎ/钥匙 yàoshi/忘在 wàng zài/车里 chē li/了？ le?', en: 'Did you leave the keys in the car?' },
+    { m: '对！ duì!/我 wǒ/把 bǎ/钥匙 yàoshi/忘在 wàng zài/车里 chē li/了。 le.', en: 'Yes! I left the keys in the car.', no: '是 shì' },
+    { f: '快 kuài/走 zǒu/吧， ba,/别 bié/忘了 wàng le/把 bǎ/门 mén/关上。 guānshang.', en: 'Let’s go. Don’t forget to shut the door.' },
+    { m: '好， hǎo,/我 wǒ/现在 xiànzài/把 bǎ/门 mén/关上。 guānshang.', en: 'OK, I’m shutting the door now.', no: '关 guān', tip: '把 never ends on a bare verb: 关上, not 关.' },
+    { f: '垃圾 lājī/呢？ ne?', en: 'And the trash?' },
+    { m: '我 wǒ/已经 yǐjīng/把 bǎ/垃圾 lājī/扔掉 rēngdiào/了。 le.', en: 'I already threw out the trash.', no: '扔 rēng', tip: '扔掉 = throw away and it’s gone.' }],
+    send: { l: '我 wǒ/把 bǎ/钥匙 yàoshi/忘在 wàng zài/车里 chē li/了！ le!', en: 'I left my keys in the car!' } },
+  { id: 'jiu', group: 'Grammar Traps', ch: [13, 14, 17], title: 'Running late: 就 or 才?', lines: [
+    { f: '我 wǒ/到了！ dào le!/你 nǐ/在 zài/哪儿？ nǎr?', en: 'I’m here! Where are you?' },
+    { m: '我 wǒ/马上 mǎshàng/就 jiù/到！ dào!', en: 'I’ll be there right away!', no: '才 cái' },
+    { f: '我 wǒ/七点 qī diǎn/就 jiù/到 dào/了。 le.', en: 'I got here at seven already.' },
+    { m: '对不起， duìbuqǐ,/我 wǒ/八点 bā diǎn/才 cái/起床。 qǐchuáng.', en: 'Sorry, I didn’t get up till eight.', no: '就 jiù', alt: ['我八点才起床对不起'], tip: '才 = later than expected.' },
+    { f: '没事。 méishì./你 nǐ/要 yào/喝 hē/什么？ shénme?', en: 'No worries. What do you want to drink?' },
+    { m: '一杯 yì bēi/咖啡 kāfēi/就 jiù/够了。 gòu le.', en: 'One coffee is enough.', no: '才 cái' },
+    { f: '你 nǐ/饿 è/不 bu/饿？ è?', en: 'Are you hungry?' },
+    { m: '如果 rúguǒ/你 nǐ/饿了， è le,/我们 wǒmen/就 jiù/去 qù/吃饭。 chīfàn.', en: 'If you’re hungry, we’ll go and eat.', no: '所以 suǒyǐ', tip: '如果 comes first, 就 comes after.' }],
+    send: { l: '我 wǒ/马上 mǎshàng/就 jiù/到！ dào!', en: 'I’ll be there right away!' } },
+  { id: 'word-order', group: 'Grammar Traps', ch: [1, 10, 11, 13, 17], title: 'Word order: who, when, where', lines: [
+    { f: '你 nǐ/明天 míngtiān/做 zuò/什么？ shénme?', en: 'What are you doing tomorrow?' },
+    { m: '我 wǒ/明天 míngtiān/在 zài/咖啡店 kāfēi diàn/工作。 gōngzuò.', en: 'Tomorrow I’m working at a café.', no: '是 shì', alt: ['明天我在咖啡店工作'], tip: 'Time and place go before the verb.' },
+    { f: '你 nǐ/怎么 zěnme/去？ qù?', en: 'How are you getting there?' },
+    { m: '我 wǒ/坐 zuò/公交车 gōngjiāochē/去。 qù.', en: 'I’m going by bus.', no: '用 yòng', tip: 'No word for “by”: ride the bus, then go.' },
+    { f: '下个月 xià ge yuè/你 nǐ/去 qù/哪儿？ nǎr?', en: 'Where are you going next month?' },
+    { m: '我 wǒ/下个月 xià ge yuè/坐 zuò/飞机 fēijī/去 qù/中国 Zhōngguó/看 kàn/朋友。 péngyou.', en: 'Next month I’m flying to China to see friends.', no: '在 zài', alt: ['下个月我坐飞机去中国看朋友'] },
+    { f: '你 nǐ/为什么 wèishénme/去 qù/中国？ Zhōngguó?', en: 'Why are you going to China?' },
+    { m: '因为 yīnwèi/我 wǒ/想 xiǎng/练习 liànxí/中文。 Zhōngwén.', en: 'Because I want to practise Chinese.', no: '所以 suǒyǐ' },
+    { f: '如果 rúguǒ/你 nǐ/来 lái/上海， Shànghǎi,/我 wǒ/请 qǐng/你 nǐ/吃饭！ chīfàn!', en: 'If you come to Shanghai, dinner is on me!' },
+    { m: '如果 rúguǒ/我 wǒ/去 qù/上海， Shànghǎi,/我 wǒ/就 jiù/给 gěi/你 nǐ/打 dǎ/电话。 diànhuà.', en: 'If I go to Shanghai, I’ll call you.', no: '是 shì', tip: '如果 always comes first.' }],
+    send: { l: '我 wǒ/下个月 xià ge yuè/坐 zuò/飞机 fēijī/去 qù/中国 Zhōngguó/看 kàn/朋友！ péngyou!', en: 'Next month I’m flying to China to see friends!' } }
 ];
 const ASK = 'Hey! I’m learning Mandarin. Can I text you a line in Chinese now and then? Please correct me when I get it wrong.';
 const STUCK = [
@@ -91,9 +268,9 @@ const STUCK = [
   { l: '请 qǐng/等 děng/一下。 yíxià.', en: 'One moment, please.' }
 ];
 // What each tile means, shown after a wrong try.
-const MEANS = Object.fromEntries('好久不见=long time no see|你=you|好=good|吗=(yes/no question)|呢=and …?|我=I, me|也=also|很=very|谢谢=thanks|是=am, is, are|有点儿=a bit (too)|忙=busy|一点儿=a little|在=at; doing now|学=study|中文=Chinese|会=can (learned)|说=say, speak|太好了=great!|可以=can, may|用=use, in|跟=with|聊天儿=chat|如果=if|说错了=said it wrong|请=please|告诉=tell|不好意思=sorry|没=didn’t|听懂=understand (hearing)|不=not|再=again|一遍=one time|慢=slow|快=fast|周末=weekend|什么=what|意思=meaning|哪儿=where|懂了=understand now|谢谢你=thank you|吃了=ate|喜欢=like|吃=eat|面条=noodles|和=and|饺子=dumplings|我们=we|一起=together|去=go|吧=let’s …|能=can|但是=but|不要=don’t want|太=too|辣=spicy|明天=tomorrow|下午=afternoon|有空=free|几点=what time|打=make (a call)|电话=phone call|三点=three o’clock|聊=chat|昨天=yesterday|夏威夷=Hawaii|现在=now|我这儿=here, where I am|晚上=night|真好=how nice|想=miss; want to|还=still, yet|知道=know|今天=today|累=tired|对=yes, right|工作=work|多=a lot|做了=did|海边=beach|真=really|漂亮=beautiful|好的=OK|早点儿=earlier|休息=rest|开心=happy|帮=help|晚安=good night'.split('|').map(x => x.split('=')));
+const MEANS = Object.fromEntries('好久不见=long time no see|你=you|好=good|吗=(yes/no question)|呢=and …?|我=I, me|也=also|很=very|谢谢=thanks|是=am, is, are|有点儿=a bit (too)|忙=busy|一点儿=a little|在=at; doing now|学=study|中文=Chinese|会=can (learned)|说=say, speak|太好了=great!|可以=can, may|用=use, in|跟=with|聊天儿=chat|如果=if|说错了=said it wrong|请=please|告诉=tell|不好意思=sorry|没=didn’t|听懂=understand (hearing)|不=not|再=again|一遍=one time|慢=slow|快=fast|周末=weekend|什么=what|意思=meaning|哪儿=where|懂了=understand now|谢谢你=thank you|吃了=ate|喜欢=like|吃=eat|面条=noodles|和=and|饺子=dumplings|我们=we|一起=together|去=go|吧=let’s …|能=can|但是=but|不要=don’t want|太=too|辣=spicy|明天=tomorrow|下午=afternoon|有空=free|几点=what time|打=make (a call)|电话=phone call|三点=three o’clock|聊=chat|昨天=yesterday|夏威夷=Hawaii|现在=now|我这儿=here, where I am|晚上=night|真好=how nice|想=miss; want to|还=still, yet|知道=know|今天=today|累=tired|对=yes, right|工作=work|多=a lot|做了=did|海边=beach|真=really|漂亮=beautiful|好的=OK|早点儿=earlier|休息=rest|开心=happy|帮=help|晚安=good night|高兴=glad|认识=meet, know|美国人=American|住=live|去过=have been to|欢迎=welcome|来=come (here)|玩儿=have fun, visit|听不懂=can’t understand|一点=a little|有点=a bit (too)|对不起=sorry|又=again (already happened); both|这个=this|哪个=which|明白了=got it|出发=set off|好啊=sure!|扫=scan|是的=yes|那=that|我的=my|猫=cat|得=(how well: verb 得 …)|地=(how: … 地 verb)|练习=practise|听力=listening|给=give; for|两=two (of something)|杯=cup of|奶茶=milk tea|二=two (counting only)|要=want|冰的=iced|少=less|糖=sugar|可乐=Coke|一个=one, a|巧克力=chocolate|冰淇淋=ice cream|便宜=cheap|好喝=tasty (drink)|微信=WeChat|钱=money|星期六=Saturday|在家=at home|看了=watched|电影=movie|好看=good to watch|长=long|没有=no, didn’t|出去=go out|或者=or (in statements)|爬山=hiking|都=both, all|还是=or (in questions)|有=have|只=(animal measure word)|这只=this (animal)|哥哥=big brother|那只=that (animal)|妹妹=little sister|它们=they (animals)|可爱=cute|懒=lazy|朋友=friend|很多=a lot of|十只=ten (animals)|四只=four (animals)|狗=dog|炒了=traded|做=do|日内交易=day trading|赚了=earned|早上=morning|四点=four o’clock|就=already, then|起床=get up|了=(done; changed)|才=only then, not until|因为=because|十二点=twelve o’clock|睡觉=sleep|虽然=although|涨了=went up|买=buy|到了=arrived|路上=on the way|找不到=can’t find|你家=your home|不用=no need|找到=found|找=look for|把=(moves the object first)|外卖=food delivery|放在=put at|门口=doorway|不客气=you’re welcome|祝=wish|人工智能=AI|项目=project|难=hard|有意思=interesting|每天=every day|电脑=computer|写=write|代码=code|这=this|的=(’s; describes a noun)|手机=phone|一边=while|贵=expensive|有没有=do you have|大=big|这双=this pair|舒服=comfortable|双=pair|喝=drink|咖啡=coffee|茶=tea|下雨=rain|吃过=have eaten|敢=dare|非常=extremely|去了=went|唱=sing|唱了=sang|一首=a (song)|有名=famous|歌=song|喝酒=drink alcohol|天气=weather|冷=cold|学了=have studied|两个=two|月=month|二个=two (wrong before 个)|早饭=breakfast|走=leave|过=(ever done)|还没=not yet|钥匙=keys|忘在=left behind at|车里=in the car|门=door|关上=shut|关=close|已经=already|垃圾=trash|扔掉=throw away|扔=throw|马上=right away|到=arrive|八点=eight o’clock|一杯=one cup of|够了=is enough|饿了=hungry|吃饭=eat a meal|所以=so|咖啡店=café|坐=ride, sit|公交车=bus|下个月=next month|飞机=plane|中国=China|看=see, visit|上海=Shanghai'.split('|').map(x => x.split('=')));
 const words = l => l.split('/').map(w => { const i = w.indexOf(' '); return { hz: w.slice(0, i), py: w.slice(i + 1) }; });
 const bare = s => s.replace(/[，。！？“”,.!?]/g, '');
 const hanzi = l => words(l).map(w => w.hz).join('');
 const pinyin = l => words(l).map(w => w.py).join(' ').replace(/(^|[.!?] )(“?)(\p{Ll})/gu, (_, a, q, c) => a + q + c.toUpperCase());
-if (typeof module !== 'undefined') module.exports = { MEANS, CHATS, STUCK, ASK, words, bare, hanzi, pinyin };
+if (typeof module !== 'undefined') module.exports = { GROUPS, MEANS, CHATS, STUCK, ASK, words, bare, hanzi, pinyin };

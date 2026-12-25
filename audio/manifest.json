@@ -1,0 +1,921 @@
+{
+ "version": 1,
+ "voices": {
+  "f": "zh-CN-XiaoxiaoNeural",
+  "m": "zh-CN-YunxiNeural"
+ },
+ "rates": {
+  "normal": "+0%",
+  "slow": "-25%"
+ },
+ "clips": {
+  "f|你好！好久不见！": [
+   "audio/f-4437a9fe61.mp3",
+   "audio/f-4437a9fe61-slow.mp3"
+  ],
+  "m|好久不见！你好吗？": [
+   "audio/m-e20b4d5003.mp3",
+   "audio/m-e20b4d5003-slow.mp3"
+  ],
+  "f|我很好，你呢？": [
+   "audio/f-a578478d1d.mp3",
+   "audio/f-a578478d1d-slow.mp3"
+  ],
+  "m|我也很好，谢谢！": [
+   "audio/m-21628eaeda.mp3",
+   "audio/m-21628eaeda-slow.mp3"
+  ],
+  "f|你最近忙吗？": [
+   "audio/f-277d6f05af.mp3",
+   "audio/f-277d6f05af-slow.mp3"
+  ],
+  "m|我有点儿忙。": [
+   "audio/m-4c02b85cd5.mp3",
+   "audio/m-4c02b85cd5-slow.mp3"
+  ],
+  "m|你好！好久不见！你最近忙吗？": [
+   "audio/m-87a8b143c6.mp3",
+   "audio/m-87a8b143c6-slow.mp3"
+  ],
+  "f|你在做什么？": [
+   "audio/f-2a822f9caf.mp3",
+   "audio/f-2a822f9caf-slow.mp3"
+  ],
+  "m|我在学中文。": [
+   "audio/m-4c33e0ceb6.mp3",
+   "audio/m-4c33e0ceb6-slow.mp3"
+  ],
+  "f|真的吗？你的中文很好！": [
+   "audio/f-bd47efc015.mp3",
+   "audio/f-bd47efc015-slow.mp3"
+  ],
+  "m|谢谢！我会说一点儿中文。": [
+   "audio/m-9b075bacaf.mp3",
+   "audio/m-9b075bacaf-slow.mp3"
+  ],
+  "f|我可以帮你。": [
+   "audio/f-26fac9845a.mp3",
+   "audio/f-26fac9845a-slow.mp3"
+  ],
+  "m|太好了！我可以用中文跟你聊天儿吗？": [
+   "audio/m-4d9c17ffb4.mp3",
+   "audio/m-4d9c17ffb4-slow.mp3"
+  ],
+  "f|当然可以！": [
+   "audio/f-c074394271.mp3",
+   "audio/f-c074394271-slow.mp3"
+  ],
+  "m|如果我说错了，请告诉我。": [
+   "audio/m-fbce4eec17.mp3",
+   "audio/m-fbce4eec17-slow.mp3"
+  ],
+  "m|我在学中文。我可以用中文跟你聊天儿吗？": [
+   "audio/m-8293395781.mp3",
+   "audio/m-8293395781-slow.mp3"
+  ],
+  "f|周末我们去看电影吧！": [
+   "audio/f-ee6a76c41f.mp3",
+   "audio/f-ee6a76c41f-slow.mp3"
+  ],
+  "m|不好意思，我没听懂。": [
+   "audio/m-7724fb039b.mp3",
+   "audio/m-7724fb039b-slow.mp3"
+  ],
+  "f|没关系！": [
+   "audio/f-ef436016b4.mp3",
+   "audio/f-ef436016b4-slow.mp3"
+  ],
+  "m|请再说一遍。": [
+   "audio/m-2c526eb6e3.mp3",
+   "audio/m-2c526eb6e3-slow.mp3"
+  ],
+  "f|周末去看电影，好吗？": [
+   "audio/f-2ec110e4c7.mp3",
+   "audio/f-2ec110e4c7-slow.mp3"
+  ],
+  "m|请说慢一点儿。": [
+   "audio/m-6134cc173f.mp3",
+   "audio/m-6134cc173f-slow.mp3"
+  ],
+  "f|周末，看电影。": [
+   "audio/f-f45d2a7eaa.mp3",
+   "audio/f-f45d2a7eaa-slow.mp3"
+  ],
+  "m|“周末”是什么意思？": [
+   "audio/m-e1f0f47fdd.mp3",
+   "audio/m-e1f0f47fdd-slow.mp3"
+  ],
+  "f|就是星期六和星期天。": [
+   "audio/f-0c5d0a4744.mp3",
+   "audio/f-0c5d0a4744-slow.mp3"
+  ],
+  "m|我懂了，谢谢你！": [
+   "audio/m-37d8aed54b.mp3",
+   "audio/m-37d8aed54b-slow.mp3"
+  ],
+  "m|“Weekend”用中文怎么说？": [
+   "audio/m-3954d36da3.mp3",
+   "audio/m-3954d36da3-slow.mp3"
+  ],
+  "f|你好！我叫小林。你是哪国人？": [
+   "audio/f-40d096e909.mp3",
+   "audio/f-40d096e909-slow.mp3"
+  ],
+  "m|很高兴认识你！我是美国人。": [
+   "audio/m-df39e655a0.mp3",
+   "audio/m-df39e655a0-slow.mp3"
+  ],
+  "f|你住在哪儿？": [
+   "audio/f-8641b972d1.mp3",
+   "audio/f-8641b972d1-slow.mp3"
+  ],
+  "m|我住在夏威夷。": [
+   "audio/m-b29a74febd.mp3",
+   "audio/m-b29a74febd-slow.mp3"
+  ],
+  "f|哇，夏威夷很漂亮！": [
+   "audio/f-f06139505a.mp3",
+   "audio/f-f06139505a-slow.mp3"
+  ],
+  "m|你去过夏威夷吗？": [
+   "audio/m-79e2e5133e.mp3",
+   "audio/m-79e2e5133e-slow.mp3"
+  ],
+  "f|还没有，我很想去！": [
+   "audio/f-1b212a5135.mp3",
+   "audio/f-1b212a5135-slow.mp3"
+  ],
+  "m|欢迎你来玩儿！": [
+   "audio/m-d33403375a.mp3",
+   "audio/m-d33403375a-slow.mp3"
+  ],
+  "m|你好！很高兴认识你！": [
+   "audio/m-f8398975a6.mp3",
+   "audio/m-f8398975a6-slow.mp3"
+  ],
+  "f|我给你发了一条语音。": [
+   "audio/f-d42b66db78.mp3",
+   "audio/f-d42b66db78-slow.mp3"
+  ],
+  "m|不好意思，我听不懂。": [
+   "audio/m-e48e1d3454.mp3",
+   "audio/m-e48e1d3454-slow.mp3"
+  ],
+  "f|没关系！我说得太快了。": [
+   "audio/f-f5c3439a7a.mp3",
+   "audio/f-f5c3439a7a-slow.mp3"
+  ],
+  "m|你可以说慢一点吗？": [
+   "audio/m-9fa33c7096.mp3",
+   "audio/m-9fa33c7096-slow.mp3"
+  ],
+  "f|好的。明天我们去爬山。": [
+   "audio/f-08cec7054d.mp3",
+   "audio/f-08cec7054d-slow.mp3"
+  ],
+  "m|对不起，请再说一遍。": [
+   "audio/m-b2102e091d.mp3",
+   "audio/m-b2102e091d-slow.mp3"
+  ],
+  "f|明天，去爬山。": [
+   "audio/f-3a6a4e7510.mp3",
+   "audio/f-3a6a4e7510-slow.mp3"
+  ],
+  "m|这个是什么意思？": [
+   "audio/m-20bdf9b488.mp3",
+   "audio/m-20bdf9b488-slow.mp3"
+  ],
+  "f|爬山就是走路上山。": [
+   "audio/f-ca3e0f53a3.mp3",
+   "audio/f-ca3e0f53a3-slow.mp3"
+  ],
+  "m|明白了！我们几点出发？": [
+   "audio/m-098a9c3591.mp3",
+   "audio/m-098a9c3591-slow.mp3"
+  ],
+  "f|我们加个微信吧！": [
+   "audio/f-89842b0a3f.mp3",
+   "audio/f-89842b0a3f-slow.mp3"
+  ],
+  "m|好啊！我扫你。": [
+   "audio/m-f0b4ee2d15.mp3",
+   "audio/m-f0b4ee2d15-slow.mp3"
+  ],
+  "f|加好了。你的头像是一只猫吗？": [
+   "audio/f-58c61ff6ab.mp3",
+   "audio/f-58c61ff6ab-slow.mp3"
+  ],
+  "m|是的，那是我的猫。": [
+   "audio/m-fcc51f8cca.mp3",
+   "audio/m-fcc51f8cca-slow.mp3"
+  ],
+  "f|你会打中文字吗？": [
+   "audio/f-128bb34dca.mp3",
+   "audio/f-128bb34dca-slow.mp3"
+  ],
+  "m|会一点儿，但是我打得很慢。": [
+   "audio/m-e4f4a73355.mp3",
+   "audio/m-e4f4a73355-slow.mp3"
+  ],
+  "f|没关系，发语音也可以。": [
+   "audio/f-abb7722a57.mp3",
+   "audio/f-abb7722a57-slow.mp3"
+  ],
+  "m|太好了！我可以练习听力。": [
+   "audio/m-74192f3040.mp3",
+   "audio/m-74192f3040-slow.mp3"
+  ],
+  "m|我们加个微信吧！": [
+   "audio/m-89842b0a3f.mp3",
+   "audio/m-89842b0a3f-slow.mp3"
+  ],
+  "f|你吃饭了吗？": [
+   "audio/f-2ed22dc9eb.mp3",
+   "audio/f-2ed22dc9eb-slow.mp3"
+  ],
+  "m|我吃了，你呢？": [
+   "audio/m-5ab4361525.mp3",
+   "audio/m-5ab4361525-slow.mp3"
+  ],
+  "f|还没有。你喜欢吃什么？": [
+   "audio/f-6c184cf8af.mp3",
+   "audio/f-6c184cf8af-slow.mp3"
+  ],
+  "m|我喜欢吃面条和饺子。": [
+   "audio/m-c1a7e64184.mp3",
+   "audio/m-c1a7e64184-slow.mp3"
+  ],
+  "f|我知道一家很好的饭馆。": [
+   "audio/f-5b8fcb3d71.mp3",
+   "audio/f-5b8fcb3d71-slow.mp3"
+  ],
+  "m|我们一起去吧！": [
+   "audio/m-d591d2a3ec.mp3",
+   "audio/m-d591d2a3ec-slow.mp3"
+  ],
+  "f|好啊！你能吃辣的吗？": [
+   "audio/f-7cb45c8841.mp3",
+   "audio/f-7cb45c8841-slow.mp3"
+  ],
+  "m|能，但是不要太辣。": [
+   "audio/m-d2e833fbcd.mp3",
+   "audio/m-d2e833fbcd-slow.mp3"
+  ],
+  "m|你吃饭了吗？": [
+   "audio/m-2ed22dc9eb.mp3",
+   "audio/m-2ed22dc9eb-slow.mp3"
+  ],
+  "f|你明天有空吗？": [
+   "audio/f-0913b2fcf1.mp3",
+   "audio/f-0913b2fcf1-slow.mp3"
+  ],
+  "m|我明天下午有空。": [
+   "audio/m-a18a0624b3.mp3",
+   "audio/m-a18a0624b3-slow.mp3"
+  ],
+  "f|太好了！我们打电话吧。": [
+   "audio/f-4fa5dfa308.mp3",
+   "audio/f-4fa5dfa308-slow.mp3"
+  ],
+  "m|好，我们几点打电话？": [
+   "audio/m-b8c21793cc.mp3",
+   "audio/m-b8c21793cc-slow.mp3"
+  ],
+  "f|三点，可以吗？": [
+   "audio/f-ded5146a23.mp3",
+   "audio/f-ded5146a23-slow.mp3"
+  ],
+  "m|三点可以，明天聊！": [
+   "audio/m-904bdb685a.mp3",
+   "audio/m-904bdb685a-slow.mp3"
+  ],
+  "m|你周末有空吗？我们打电话吧！": [
+   "audio/m-c442e8b216.mp3",
+   "audio/m-c442e8b216-slow.mp3"
+  ],
+  "f|你今天怎么样？": [
+   "audio/f-0a3accaa56.mp3",
+   "audio/f-0a3accaa56-slow.mp3"
+  ],
+  "m|我今天有点儿累。": [
+   "audio/m-473aa405e0.mp3",
+   "audio/m-473aa405e0-slow.mp3"
+  ],
+  "f|怎么了？工作很忙吗？": [
+   "audio/f-7bbae9b614.mp3",
+   "audio/f-7bbae9b614-slow.mp3"
+  ],
+  "m|对，今天工作很多。": [
+   "audio/m-b7d665adb7.mp3",
+   "audio/m-b7d665adb7-slow.mp3"
+  ],
+  "f|辛苦了！早点儿休息。": [
+   "audio/f-ec6658e779.mp3",
+   "audio/f-ec6658e779-slow.mp3"
+  ],
+  "m|谢谢你！你今天做了什么？": [
+   "audio/m-03e57d80a3.mp3",
+   "audio/m-03e57d80a3-slow.mp3"
+  ],
+  "f|我去了海边，给你看照片！": [
+   "audio/f-d85fd18f0b.mp3",
+   "audio/f-d85fd18f0b-slow.mp3"
+  ],
+  "m|海边真漂亮！": [
+   "audio/m-e9506242ea.mp3",
+   "audio/m-e9506242ea-slow.mp3"
+  ],
+  "m|你今天怎么样？": [
+   "audio/m-0a3accaa56.mp3",
+   "audio/m-0a3accaa56-slow.mp3"
+  ],
+  "f|很晚了，我要睡觉了。": [
+   "audio/f-592b8dd492.mp3",
+   "audio/f-592b8dd492-slow.mp3"
+  ],
+  "m|好的，早点儿休息。": [
+   "audio/m-7b3f32e787.mp3",
+   "audio/m-7b3f32e787-slow.mp3"
+  ],
+  "f|今天聊得很开心！": [
+   "audio/f-6ff87449b4.mp3",
+   "audio/f-6ff87449b4-slow.mp3"
+  ],
+  "m|我也很开心。": [
+   "audio/m-6b3efc9962.mp3",
+   "audio/m-6b3efc9962-slow.mp3"
+  ],
+  "f|我们下次再聊。": [
+   "audio/f-9bfb2424e3.mp3",
+   "audio/f-9bfb2424e3-slow.mp3"
+  ],
+  "m|谢谢你帮我学中文。": [
+   "audio/m-6c11ca1be5.mp3",
+   "audio/m-6c11ca1be5-slow.mp3"
+  ],
+  "f|不客气！晚安！": [
+   "audio/f-42cb055c1c.mp3",
+   "audio/f-42cb055c1c-slow.mp3"
+  ],
+  "m|晚安，明天聊！": [
+   "audio/m-d7c2139f98.mp3",
+   "audio/m-d7c2139f98-slow.mp3"
+  ],
+  "m|谢谢你帮我学中文。晚安！": [
+   "audio/m-583a67e1a2.mp3",
+   "audio/m-583a67e1a2-slow.mp3"
+  ],
+  "f|我在奶茶店。你要喝什么？": [
+   "audio/f-3a844e4737.mp3",
+   "audio/f-3a844e4737-slow.mp3"
+  ],
+  "m|请给我两杯奶茶。": [
+   "audio/m-76197daafd.mp3",
+   "audio/m-76197daafd-slow.mp3"
+  ],
+  "f|要冰的还是热的？": [
+   "audio/f-4724d187a1.mp3",
+   "audio/f-4724d187a1-slow.mp3"
+  ],
+  "m|冰的，少糖，谢谢！": [
+   "audio/m-5699544738.mp3",
+   "audio/m-5699544738-slow.mp3"
+  ],
+  "f|你还要别的吗？可乐要不要？": [
+   "audio/f-b65d79cb03.mp3",
+   "audio/f-b65d79cb03-slow.mp3"
+  ],
+  "m|不要可乐。我想要一个巧克力冰淇淋。": [
+   "audio/m-b4312f1ed9.mp3",
+   "audio/m-b4312f1ed9-slow.mp3"
+  ],
+  "f|一共六十块。这家的奶茶很好喝哦！": [
+   "audio/f-a0dff309f3.mp3",
+   "audio/f-a0dff309f3-slow.mp3"
+  ],
+  "m|又便宜又好喝！我用微信给你钱。": [
+   "audio/m-9cb504f96c.mp3",
+   "audio/m-9cb504f96c-slow.mp3"
+  ],
+  "f|你周末做了什么？": [
+   "audio/f-3c9e0de1ff.mp3",
+   "audio/f-3c9e0de1ff-slow.mp3"
+  ],
+  "m|我星期六在家看了一个电影。": [
+   "audio/m-a8acdb62de.mp3",
+   "audio/m-a8acdb62de-slow.mp3"
+  ],
+  "f|好看吗？": [
+   "audio/f-e30b9594b2.mp3",
+   "audio/f-e30b9594b2-slow.mp3"
+  ],
+  "m|很好看，但是有点儿长。": [
+   "audio/m-8e39ba2869.mp3",
+   "audio/m-8e39ba2869-slow.mp3"
+  ],
+  "f|星期天呢？你有没有出去？": [
+   "audio/f-1fc6e5f3ec.mp3",
+   "audio/f-1fc6e5f3ec-slow.mp3"
+  ],
+  "m|没有，我没出去。": [
+   "audio/m-70617469a6.mp3",
+   "audio/m-70617469a6-slow.mp3"
+  ],
+  "f|下个周末你想去海边还是去爬山？": [
+   "audio/f-7491cce921.mp3",
+   "audio/f-7491cce921-slow.mp3"
+  ],
+  "m|海边或者爬山都可以。": [
+   "audio/m-3460837edf.mp3",
+   "audio/m-3460837edf-slow.mp3"
+  ],
+  "m|你周末做了什么？": [
+   "audio/m-3c9e0de1ff.mp3",
+   "audio/m-3c9e0de1ff-slow.mp3"
+  ],
+  "f|我刚下班。": [
+   "audio/f-7901c3f86c.mp3",
+   "audio/f-7901c3f86c-slow.mp3"
+  ],
+  "m|夏威夷现在几点？": [
+   "audio/m-2f5c12cdea.mp3",
+   "audio/m-2f5c12cdea-slow.mp3"
+  ],
+  "f|下午五点。你那儿呢？": [
+   "audio/f-173005b4c3.mp3",
+   "audio/f-173005b4c3-slow.mp3"
+  ],
+  "m|我这儿现在是晚上。": [
+   "audio/m-a5188ba458.mp3",
+   "audio/m-a5188ba458-slow.mp3"
+  ],
+  "f|今天天气很好，我想去海边。": [
+   "audio/f-7a58832c28.mp3",
+   "audio/f-7a58832c28-slow.mp3"
+  ],
+  "m|真好！我很想夏威夷。": [
+   "audio/m-be1307d90c.mp3",
+   "audio/m-be1307d90c-slow.mp3"
+  ],
+  "f|你什么时候回来？": [
+   "audio/f-aa62139293.mp3",
+   "audio/f-aa62139293-slow.mp3"
+  ],
+  "m|我还不知道。": [
+   "audio/m-479e8ebfb0.mp3",
+   "audio/m-479e8ebfb0-slow.mp3"
+  ],
+  "m|夏威夷今天天气怎么样？": [
+   "audio/m-446543cc42.mp3",
+   "audio/m-446543cc42-slow.mp3"
+  ],
+  "f|你有宠物吗？": [
+   "audio/f-e3f58aa550.mp3",
+   "audio/f-e3f58aa550-slow.mp3"
+  ],
+  "m|有，我有两只猫。": [
+   "audio/m-56a2fcaf46.mp3",
+   "audio/m-56a2fcaf46-slow.mp3"
+  ],
+  "f|给我看看！": [
+   "audio/f-ec1f60e905.mp3",
+   "audio/f-ec1f60e905-slow.mp3"
+  ],
+  "m|这只是哥哥，那只是妹妹。": [
+   "audio/m-a8e11ee597.mp3",
+   "audio/m-a8e11ee597-slow.mp3"
+  ],
+  "f|哇！你的猫很可爱！": [
+   "audio/f-a69b40cf96.mp3",
+   "audio/f-a69b40cf96-slow.mp3"
+  ],
+  "m|谢谢！它们很可爱，也很懒。": [
+   "audio/m-ab7dbefdd9.mp3",
+   "audio/m-ab7dbefdd9-slow.mp3"
+  ],
+  "f|我也很喜欢猫！": [
+   "audio/f-805cba132b.mp3",
+   "audio/f-805cba132b-slow.mp3"
+  ],
+  "m|我的朋友有很多猫，十只！": [
+   "audio/m-863b6909d8.mp3",
+   "audio/m-863b6909d8-slow.mp3"
+  ],
+  "f|那你喜欢狗吗？": [
+   "audio/f-e76383974e.mp3",
+   "audio/f-e76383974e-slow.mp3"
+  ],
+  "m|喜欢，但是我没有狗。": [
+   "audio/m-227e40e466.mp3",
+   "audio/m-227e40e466-slow.mp3"
+  ],
+  "m|我有两只猫，很可爱！": [
+   "audio/m-0e30c2177c.mp3",
+   "audio/m-0e30c2177c-slow.mp3"
+  ],
+  "f|你今天炒股了吗？": [
+   "audio/f-63d37199d9.mp3",
+   "audio/f-63d37199d9-slow.mp3"
+  ],
+  "m|炒了，我做日内交易。": [
+   "audio/m-035dbdb5e3.mp3",
+   "audio/m-035dbdb5e3-slow.mp3"
+  ],
+  "f|赚钱了吗？": [
+   "audio/f-8e615c82e7.mp3",
+   "audio/f-8e615c82e7-slow.mp3"
+  ],
+  "m|今天赚了一点儿钱。": [
+   "audio/m-d9e78898b8.mp3",
+   "audio/m-d9e78898b8-slow.mp3"
+  ],
+  "f|太好了！你几点起床？": [
+   "audio/f-8d53191acc.mp3",
+   "audio/f-8d53191acc-slow.mp3"
+  ],
+  "m|我早上四点就起床了。": [
+   "audio/m-7cdf4b44fb.mp3",
+   "audio/m-7cdf4b44fb-slow.mp3"
+  ],
+  "f|这么早！你不累吗？": [
+   "audio/f-ff8cb18f0f.mp3",
+   "audio/f-ff8cb18f0f-slow.mp3"
+  ],
+  "m|有点儿累，因为我昨天十二点才睡觉。": [
+   "audio/m-576a4c7a79.mp3",
+   "audio/m-576a4c7a79-slow.mp3"
+  ],
+  "f|今天比特币涨了还是跌了？": [
+   "audio/f-16c4770687.mp3",
+   "audio/f-16c4770687-slow.mp3"
+  ],
+  "m|虽然涨了，但是我没买。": [
+   "audio/m-d76617e443.mp3",
+   "audio/m-d76617e443-slow.mp3"
+  ],
+  "m|你今天炒股了吗？": [
+   "audio/m-63d37199d9.mp3",
+   "audio/m-63d37199d9-slow.mp3"
+  ],
+  "f|你好，我的外卖到了吗？": [
+   "audio/f-ad1c679a75.mp3",
+   "audio/f-ad1c679a75-slow.mp3"
+  ],
+  "m|快到了，我在路上。": [
+   "audio/m-9c6e095aa7.mp3",
+   "audio/m-9c6e095aa7-slow.mp3"
+  ],
+  "f|好的，我住在三楼。": [
+   "audio/f-8f1a235c7b.mp3",
+   "audio/f-8f1a235c7b-slow.mp3"
+  ],
+  "m|不好意思，我找不到你家。": [
+   "audio/m-46f153f374.mp3",
+   "audio/m-46f153f374-slow.mp3"
+  ],
+  "f|我下去拿吧。": [
+   "audio/f-c86cf4fb3c.mp3",
+   "audio/f-c86cf4fb3c-slow.mp3"
+  ],
+  "m|不用，我找到了！": [
+   "audio/m-af8c643138.mp3",
+   "audio/m-af8c643138-slow.mp3"
+  ],
+  "f|你放在哪儿了？": [
+   "audio/f-b57e319d3e.mp3",
+   "audio/f-b57e319d3e-slow.mp3"
+  ],
+  "m|我把外卖放在门口了。": [
+   "audio/m-57914ce801.mp3",
+   "audio/m-57914ce801-slow.mp3"
+  ],
+  "f|谢谢！辛苦了！": [
+   "audio/f-e254bf86da.mp3",
+   "audio/f-e254bf86da-slow.mp3"
+  ],
+  "m|不客气，祝你吃得开心！": [
+   "audio/m-d7acfe1a62.mp3",
+   "audio/m-d7acfe1a62-slow.mp3"
+  ],
+  "f|你在做什么工作？": [
+   "audio/f-a4e9ac34d1.mp3",
+   "audio/f-a4e9ac34d1-slow.mp3"
+  ],
+  "m|我在做一个人工智能项目。": [
+   "audio/m-90aafb1f51.mp3",
+   "audio/m-90aafb1f51-slow.mp3"
+  ],
+  "f|好厉害！难不难？": [
+   "audio/f-17f070953b.mp3",
+   "audio/f-17f070953b-slow.mp3"
+  ],
+  "m|有点儿难，但是很有意思。": [
+   "audio/m-c5230987a4.mp3",
+   "audio/m-c5230987a4-slow.mp3"
+  ],
+  "f|你每天用电脑工作吗？": [
+   "audio/f-1e97cc6e8b.mp3",
+   "audio/f-1e97cc6e8b-slow.mp3"
+  ],
+  "m|对，我每天在家用电脑写代码。": [
+   "audio/m-10208fff4c.mp3",
+   "audio/m-10208fff4c-slow.mp3"
+  ],
+  "f|这是你新买的手机吗？": [
+   "audio/f-e542e607f6.mp3",
+   "audio/f-e542e607f6-slow.mp3"
+  ],
+  "m|是，这是我昨天买的手机。": [
+   "audio/m-ffd2fc7a43.mp3",
+   "audio/m-ffd2fc7a43-slow.mp3"
+  ],
+  "f|你的中文越来越好了！你一边工作一边学吗？": [
+   "audio/f-e0440bc387.mp3",
+   "audio/f-e0440bc387-slow.mp3"
+  ],
+  "m|对！我一边工作一边学中文。": [
+   "audio/m-cb023b8dcb.mp3",
+   "audio/m-cb023b8dcb-slow.mp3"
+  ],
+  "m|我每天在家用电脑写代码。": [
+   "audio/m-1eb1168f45.mp3",
+   "audio/m-1eb1168f45-slow.mp3"
+  ],
+  "f|这双鞋怎么样？": [
+   "audio/f-8e7982d716.mp3",
+   "audio/f-8e7982d716-slow.mp3"
+  ],
+  "m|很好看，但是有点儿贵。": [
+   "audio/m-ff50a7602f.mp3",
+   "audio/m-ff50a7602f-slow.mp3"
+  ],
+  "f|那双便宜，但是有点儿小。": [
+   "audio/f-b34e8e8a41.mp3",
+   "audio/f-b34e8e8a41-slow.mp3"
+  ],
+  "m|有没有大一点儿的？": [
+   "audio/m-ff5a7b3e62.mp3",
+   "audio/m-ff5a7b3e62-slow.mp3"
+  ],
+  "f|有，你试试这双。": [
+   "audio/f-88c23c47e3.mp3",
+   "audio/f-88c23c47e3-slow.mp3"
+  ],
+  "m|这双很舒服！可以便宜一点儿吗？": [
+   "audio/m-19d111b456.mp3",
+   "audio/m-19d111b456-slow.mp3"
+  ],
+  "f|好吧，给你便宜二十块。": [
+   "audio/f-d6216d651f.mp3",
+   "audio/f-d6216d651f-slow.mp3"
+  ],
+  "m|太好了！我买两双。": [
+   "audio/m-631bc20782.mp3",
+   "audio/m-631bc20782-slow.mp3"
+  ],
+  "m|可以便宜一点儿吗？": [
+   "audio/m-e9a63e2dd5.mp3",
+   "audio/m-e9a63e2dd5-slow.mp3"
+  ],
+  "f|你喝咖啡吗？": [
+   "audio/f-0824a217cd.mp3",
+   "audio/f-0824a217cd-slow.mp3"
+  ],
+  "m|我不喝咖啡，我喝茶。": [
+   "audio/m-f2a75b9f6a.mp3",
+   "audio/m-f2a75b9f6a-slow.mp3"
+  ],
+  "f|你昨天去健身房了吗？": [
+   "audio/f-21373ddd75.mp3",
+   "audio/f-21373ddd75-slow.mp3"
+  ],
+  "m|没去，昨天下雨了。": [
+   "audio/m-3aa5952adb.mp3",
+   "audio/m-3aa5952adb-slow.mp3"
+  ],
+  "f|那明天去不去？": [
+   "audio/f-5920747aed.mp3",
+   "audio/f-5920747aed-slow.mp3"
+  ],
+  "m|明天我不去，我要工作。": [
+   "audio/m-03e859d0a7.mp3",
+   "audio/m-03e859d0a7-slow.mp3"
+  ],
+  "f|你吃过臭豆腐吗？": [
+   "audio/f-32f68ba9b2.mp3",
+   "audio/f-32f68ba9b2-slow.mp3"
+  ],
+  "m|我没吃过，我不敢！": [
+   "audio/m-87bda700d1.mp3",
+   "audio/m-87bda700d1-slow.mp3"
+  ],
+  "f|你怎么了？不舒服吗？": [
+   "audio/f-99205a8bd9.mp3",
+   "audio/f-99205a8bd9-slow.mp3"
+  ],
+  "m|我今天非常不舒服。": [
+   "audio/m-f5f98afdc8.mp3",
+   "audio/m-f5f98afdc8-slow.mp3"
+  ],
+  "m|我今天不去健身房了。": [
+   "audio/m-3cadddfc4b.mp3",
+   "audio/m-3cadddfc4b-slow.mp3"
+  ],
+  "f|你昨天去唱歌了吗？": [
+   "audio/f-ea9c191220.mp3",
+   "audio/f-ea9c191220-slow.mp3"
+  ],
+  "m|去了！我的朋友唱得很好。": [
+   "audio/m-a64f10d9fb.mp3",
+   "audio/m-a64f10d9fb-slow.mp3"
+  ],
+  "f|你呢？你唱得怎么样？": [
+   "audio/f-88819d4694.mp3",
+   "audio/f-88819d4694-slow.mp3"
+  ],
+  "m|我唱得不好，但是很开心。": [
+   "audio/m-a2e4688d21.mp3",
+   "audio/m-a2e4688d21-slow.mp3"
+  ],
+  "f|你唱了什么歌？": [
+   "audio/f-37f345fdf2.mp3",
+   "audio/f-37f345fdf2-slow.mp3"
+  ],
+  "m|我唱了一首很有名的歌。": [
+   "audio/m-cbbe387f2f.mp3",
+   "audio/m-cbbe387f2f-slow.mp3"
+  ],
+  "f|下次我也要去！": [
+   "audio/f-1c086635b2.mp3",
+   "audio/f-1c086635b2-slow.mp3"
+  ],
+  "m|好！我们一起开心地唱！": [
+   "audio/m-9ded45b7b3.mp3",
+   "audio/m-9ded45b7b3-slow.mp3"
+  ],
+  "m|我们下次一起去唱歌吧！": [
+   "audio/m-086dcb332d.mp3",
+   "audio/m-086dcb332d-slow.mp3"
+  ],
+  "f|你还喝酒吗？": [
+   "audio/f-4c11447b2d.mp3",
+   "audio/f-4c11447b2d-slow.mp3"
+  ],
+  "m|我不喝酒了。": [
+   "audio/m-53d6e104a1.mp3",
+   "audio/m-53d6e104a1-slow.mp3"
+  ],
+  "f|外面天气怎么样？": [
+   "audio/f-5084e2a055.mp3",
+   "audio/f-5084e2a055-slow.mp3"
+  ],
+  "m|下雨了！天气冷了。": [
+   "audio/m-c05d8bfe8a.mp3",
+   "audio/m-c05d8bfe8a-slow.mp3"
+  ],
+  "f|你学中文多久了？": [
+   "audio/f-81922b29c7.mp3",
+   "audio/f-81922b29c7-slow.mp3"
+  ],
+  "m|我学了两个月了。": [
+   "audio/m-dabbe4c8d0.mp3",
+   "audio/m-dabbe4c8d0-slow.mp3"
+  ],
+  "f|你明天几点走？": [
+   "audio/f-25b36acd15.mp3",
+   "audio/f-25b36acd15-slow.mp3"
+  ],
+  "m|我吃了早饭就走。": [
+   "audio/m-ed850c7809.mp3",
+   "audio/m-ed850c7809-slow.mp3"
+  ],
+  "m|我学了两个月中文了！": [
+   "audio/m-0bf3765b93.mp3",
+   "audio/m-0bf3765b93-slow.mp3"
+  ],
+  "f|你出门了吗？": [
+   "audio/f-dd6aa3d270.mp3",
+   "audio/f-dd6aa3d270-slow.mp3"
+  ],
+  "m|还没，我找不到钥匙。": [
+   "audio/m-b9fa59d948.mp3",
+   "audio/m-b9fa59d948-slow.mp3"
+  ],
+  "f|你是不是把钥匙忘在车里了？": [
+   "audio/f-3b7ae712fd.mp3",
+   "audio/f-3b7ae712fd-slow.mp3"
+  ],
+  "m|对！我把钥匙忘在车里了。": [
+   "audio/m-cf0b93cc00.mp3",
+   "audio/m-cf0b93cc00-slow.mp3"
+  ],
+  "f|快走吧，别忘了把门关上。": [
+   "audio/f-9071cb8c3c.mp3",
+   "audio/f-9071cb8c3c-slow.mp3"
+  ],
+  "m|好，我现在把门关上。": [
+   "audio/m-214e301cda.mp3",
+   "audio/m-214e301cda-slow.mp3"
+  ],
+  "f|垃圾呢？": [
+   "audio/f-267e8ec53d.mp3",
+   "audio/f-267e8ec53d-slow.mp3"
+  ],
+  "m|我已经把垃圾扔掉了。": [
+   "audio/m-d33199fe6a.mp3",
+   "audio/m-d33199fe6a-slow.mp3"
+  ],
+  "m|我把钥匙忘在车里了！": [
+   "audio/m-5def45ec3b.mp3",
+   "audio/m-5def45ec3b-slow.mp3"
+  ],
+  "f|我到了！你在哪儿？": [
+   "audio/f-2fe3d1054e.mp3",
+   "audio/f-2fe3d1054e-slow.mp3"
+  ],
+  "m|我马上就到！": [
+   "audio/m-e97e9365ad.mp3",
+   "audio/m-e97e9365ad-slow.mp3"
+  ],
+  "f|我七点就到了。": [
+   "audio/f-b776ab2a0e.mp3",
+   "audio/f-b776ab2a0e-slow.mp3"
+  ],
+  "m|对不起，我八点才起床。": [
+   "audio/m-6ce9f95302.mp3",
+   "audio/m-6ce9f95302-slow.mp3"
+  ],
+  "f|没事。你要喝什么？": [
+   "audio/f-fddd677a13.mp3",
+   "audio/f-fddd677a13-slow.mp3"
+  ],
+  "m|一杯咖啡就够了。": [
+   "audio/m-5aafd6a1cd.mp3",
+   "audio/m-5aafd6a1cd-slow.mp3"
+  ],
+  "f|你饿不饿？": [
+   "audio/f-a9380ddd4e.mp3",
+   "audio/f-a9380ddd4e-slow.mp3"
+  ],
+  "m|如果你饿了，我们就去吃饭。": [
+   "audio/m-b2ec71013b.mp3",
+   "audio/m-b2ec71013b-slow.mp3"
+  ],
+  "f|你明天做什么？": [
+   "audio/f-01c297c63f.mp3",
+   "audio/f-01c297c63f-slow.mp3"
+  ],
+  "m|我明天在咖啡店工作。": [
+   "audio/m-0e7136dc6e.mp3",
+   "audio/m-0e7136dc6e-slow.mp3"
+  ],
+  "f|你怎么去？": [
+   "audio/f-2b73dc7e2b.mp3",
+   "audio/f-2b73dc7e2b-slow.mp3"
+  ],
+  "m|我坐公交车去。": [
+   "audio/m-2dc2a49460.mp3",
+   "audio/m-2dc2a49460-slow.mp3"
+  ],
+  "f|下个月你去哪儿？": [
+   "audio/f-10aab52fbc.mp3",
+   "audio/f-10aab52fbc-slow.mp3"
+  ],
+  "m|我下个月坐飞机去中国看朋友。": [
+   "audio/m-6c8c8b09c3.mp3",
+   "audio/m-6c8c8b09c3-slow.mp3"
+  ],
+  "f|你为什么去中国？": [
+   "audio/f-09a34355e8.mp3",
+   "audio/f-09a34355e8-slow.mp3"
+  ],
+  "m|因为我想练习中文。": [
+   "audio/m-bf17f0c09b.mp3",
+   "audio/m-bf17f0c09b-slow.mp3"
+  ],
+  "f|如果你来上海，我请你吃饭！": [
+   "audio/f-940da7e7ee.mp3",
+   "audio/f-940da7e7ee-slow.mp3"
+  ],
+  "m|如果我去上海，我就给你打电话。": [
+   "audio/m-b5b28b2c81.mp3",
+   "audio/m-b5b28b2c81-slow.mp3"
+  ],
+  "m|我下个月坐飞机去中国看朋友！": [
+   "audio/m-d8cdc32e6f.mp3",
+   "audio/m-d8cdc32e6f-slow.mp3"
+  ],
+  "m|不好意思，我没看懂。": [
+   "audio/m-4ac993097e.mp3",
+   "audio/m-4ac993097e-slow.mp3"
+  ],
+  "m|我说得对吗？": [
+   "audio/m-d865dbcd72.mp3",
+   "audio/m-d865dbcd72-slow.mp3"
+  ],
+  "m|请等一下。": [
+   "audio/m-f00201e11f.mp3",
+   "audio/m-f00201e11f-slow.mp3"
+  ]
+ }
+}
