@@ -1,9 +1,19 @@
 {
-const $ = id => document.getElementById(id), $app = $('app'), KEY = 'text-back.v1', GAPS = [1, 3, 7, 14, 30];
+const $ = id => document.getElementById(id), $app = $('app'), LANG = Shared.LANG, KEY = Shared.key('text-back.v1'), GAPS = [1, 3, 7, 14, 30];
+const P = LANG === 'zh-CN' ? {
+  lang: 'zh-CN', langName: 'Mandarin', scriptLang: 'zh-CN', romLang: 'zh-Latn',
+  manifest: 'audio/manifest.json', pasteHint: 'Instagram or Messages',
+  voiceMatch: vs => vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|TW/i.test(v.lang)) || null,
+  GROUPS, NAMES: { xiaolin: 'Xiao Lin', friend: 'Xiaomei', customer: 'Customer' },
+  CHATS, STUCK, ASK, MEANS, words, bare, text: hanzi, rom: pinyin,
+  goodToKnow: '<p>To type Chinese on iPhone, add a keyboard in Settings, General, Keyboard: Chinese (Simplified), Pinyin. Type <b>nihao</b> and pick 你好.</p><p>These use simplified characters and Mandarin. Ask which your friend uses, as some people read traditional characters or speak Cantonese.</p>'
+} : PACKS[LANG];
+const L_CHATS = P.CHATS, L_GROUPS = P.GROUPS, L_STUCK = P.STUCK, L_MEANS = P.MEANS, L_ASK = P.ASK;
+const lWords = P.words, lBare = P.bare, lText = P.text, lRom = P.rom, norm = s => lBare(s).replace(/\s+/g, '');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const day = () => { const d = new Date(); return Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5); };
 const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
-const PHRASES = CHATS.flatMap(c => c.lines.map((l, i) => l.m && { key: hanzi(l.m), line: l, before: c.lines[i - 1] }).filter(Boolean));
+const PHRASES = L_CHATS.flatMap(c => c.lines.map((l, i) => l.m && { key: lText(l.m), line: l, before: c.lines[i - 1] }).filter(Boolean));
 
 /* ---------- saving ---------- */
 let S = { due: {}, done: {}, sent: {} }, canSave = true;
@@ -12,7 +22,7 @@ function load() {
   try {
     const r = obj(JSON.parse(localStorage.getItem(KEY) || '{}')), n = { due: {}, done: {}, sent: {} };
     for (const p of PHRASES) { const d = obj(obj(r.due)[p.key]); if (Number.isInteger(d.at) && Number.isInteger(d.step)) n.due[p.key] = { at: d.at, step: Math.min(GAPS.length - 1, Math.max(0, d.step)) }; }
-    for (const c of CHATS) for (const k of ['done', 'sent']) if (Number.isInteger(obj(r[k])[c.id])) n[k][c.id] = r[k][c.id];
+    for (const c of L_CHATS) for (const k of ['done', 'sent']) if (Number.isInteger(obj(r[k])[c.id])) n[k][c.id] = r[k][c.id];
     S = n;
   } catch (e) {}
 }
@@ -28,18 +38,18 @@ function grade(key, ok) {
 
 /* ---------- voice ---------- */
 let voice = null, looked = false;
-function pick() { const vs = speechSynthesis.getVoices(); if (vs.length) looked = true; voice = vs.find(v => /zh[-_]CN/i.test(v.lang)) || vs.find(v => /^zh/i.test(v.lang) && !/HK|TW/i.test(v.lang)) || null; }
+function pick() { const vs = speechSynthesis.getVoices(); if (vs.length) looked = true; voice = P.voiceMatch(vs); }
 if ('speechSynthesis' in window) { pick(); speechSynthesis.onvoiceschanged = () => { const had = looked; pick(); if (!had && $app.dataset.at === 'home') home(); }; }
-// Recorded neural clips (audio/manifest.json, made by generate_audio.py): your friend and you have different voices.
+// Recorded neural clips (audio/manifest*.json, made by generate_audio.py): your friend and you have different voices.
 // Any missing, blocked or failed clip falls back to the device voice. Opened as a file, the page skips the clips.
 let clips = null, take = 0, last = null;
 const player = typeof Audio === 'function' ? new Audio() : null;
-if (player && location.protocol !== 'file:') fetch('audio/manifest.json').then(r => r.json()).then(j => { if (j && obj(j.clips) === j.clips) clips = j.clips; }).catch(() => {});
+if (player && location.protocol !== 'file:') fetch(P.manifest).then(r => r.json()).then(j => { if (j && obj(j.clips) === j.clips) clips = j.clips; }).catch(() => {});
 function hush() { take++; if (player) try { player.pause(); } catch (e) {} try { speechSynthesis.cancel(); } catch (e) {} }
-function speak(text, slow) { if (!('speechSynthesis' in window)) return; const u = new SpeechSynthesisUtterance(text); u.lang = 'zh-CN'; if (voice) u.voice = voice; u.rate = slow ? .55 : .8; speechSynthesis.speak(u); }
+function speak(text, slow) { if (!('speechSynthesis' in window)) return; const u = new SpeechSynthesisUtterance(text); u.lang = P.scriptLang; if (voice) u.voice = voice; u.rate = slow ? .55 : .8; speechSynthesis.speak(u); }
 // who: 'f' = your friend, 'm' = you.
 function say(l, who = 'f', slow = false) {
-  hush(); last = { l, who }; const text = hanzi(l), c = clips && clips[who + '|' + text], id = take;
+  hush(); last = { l, who }; const text = lText(l), c = clips && clips[who + '|' + text], id = take;
   if (!Array.isArray(c) || !player) return speak(text, slow);
   const fall = () => { if (id === take) { take++; speak(text, slow); } };
   player.onerror = fall; player.src = c[slow ? 1 : 0];
@@ -49,23 +59,24 @@ const slowly = () => { if (last) say(last.l, last.who, true); };
 
 /* ---------- copying a message ---------- */
 async function copy(text, box) {
-  try { await navigator.clipboard.writeText(text); box.innerHTML = '<p class="note">Copied. Paste it into Instagram or Messages.</p>'; }
+  try { await navigator.clipboard.writeText(text); box.innerHTML = `<p class="note">Copied. Paste it into ${P.pasteHint}.</p>`; }
   catch (e) { box.innerHTML = '<p class="note">Copying was blocked. Select the text below instead.</p><textarea rows="2" readonly></textarea>'; const a = box.querySelector('textarea'); a.value = text; a.focus(); a.select(); }
 }
-const text3 = (l, en) => `<span class="py" lang="zh-Latn">${esc(pinyin(l))}</span><span class="hz" lang="zh-CN">${esc(hanzi(l))}</span>${en ? `<span class="en">${esc(en)}</span>` : ''}`;
-const card = p => `<div class="phrase"><div>${text3(p.l, p.en)}</div><div class="row"><button data-hear="${esc(p.l)}">Hear it</button><button data-slow="${esc(p.l)}">Slow</button><button data-copy="${esc(hanzi(p.l))}">Copy</button>${navigator.share ? `<button data-share="${esc(hanzi(p.l))}">Share</button>` : ''}</div><div class="out" role="status"></div></div>`;
+const text3 = (l, en) => `<span class="py" lang="${P.romLang}">${esc(lRom(l))}</span><span class="hz" lang="${P.scriptLang}">${esc(lText(l))}</span>${en ? `<span class="en">${esc(en)}</span>` : ''}`;
+const card = p => `<div class="phrase"><div>${text3(p.l, p.en)}</div><div class="row"><button data-hear="${esc(p.l)}">Hear it</button><button data-slow="${esc(p.l)}">Slow</button><button data-copy="${esc(lText(p.l))}">Copy</button>${navigator.share ? `<button data-share="${esc(lText(p.l))}">Share</button>` : ''}</div><div class="out" role="status"></div></div>`;
 function wire() {
   const all = (a, fn) => $app.querySelectorAll(`[${a}]`).forEach(b => b.onclick = () => fn(b, b.getAttribute(a)));
   all('data-hear', (b, l) => say(l, 'm')); all('data-slow', (b, l) => say(l, 'm', true)); all('data-copy', (b, t) => copy(t, b.closest('.phrase').querySelector('.out')));
   all('data-share', (b, t) => navigator.share({ text: t }).catch(e => { if (e.name !== 'AbortError') copy(t, b.closest('.phrase').querySelector('.out')); }));
-  all('data-go', (b, v) => { if (v === 'home') home(); else if (v === 'phrases') phrases(); else if (v === 'review') review(); else chat(CHATS.find(c => c.id === v)); });
+  all('data-go', (b, v) => { if (v === 'home') home(); else if (v === 'phrases') phrases(); else if (v === 'review') review(); else chat(L_CHATS.find(c => c.id === v)); });
 }
 function page(html, at) { hush(); $app.className = ''; $app.dataset.at = at; $app.innerHTML = html; wire(); scrollTo(0, 0); }
 
 /* ---------- contacts and progress ---------- */
 const scenes = { Starters: 'starters', 'Everyday & Food': 'food', 'Roshi Life': 'life', 'Grammar Traps': 'traps' };
-const names = { xiaolin: 'Xiao Lin', friend: 'Xiaomei', customer: 'Customer' };
+const names = P.NAMES;
 function contact(c) {
+  if (c.who) return c.who;
   if (c.id === 'delivery') return 'customer';
   return ['hello', 'learning', 'stuck', 'intro', 'wechat', 'tech', 'le', 'word-order'].includes(c.id) ? 'xiaolin' : 'friend';
 }
@@ -81,7 +92,7 @@ function inboxRow(c, next) {
   return `<button class="pick chat-row" data-go="${c.id}">${portrait(contact(c))}<span>${esc(c.title)}${badge}</span>${next === c ? '<i class="dot" aria-hidden="true"></i>' : ''}</button>`;
 }
 function inbox(group, next) {
-  const chats = CHATS.filter(c => c.group === group);
+  const chats = L_CHATS.filter(c => c.group === group);
   return `<section class="inbox"><header><h2>${group}</h2>${scene(chats[0])}</header>
     ${group === 'Grammar Traps' ? '<p class="soft">Each reply hides one tile that English speakers often pick by mistake.</p>' : ''}
     ${chats.map(c => inboxRow(c, next)).join('')}</section>`;
@@ -89,21 +100,22 @@ function inbox(group, next) {
 
 /* ---------- pages ---------- */
 function home() {
-  const r = ready().length, next = CHATS.find(c => !S.done[c.id]), sent = Object.values(S.sent).reduce((a, b) => a + b, 0);
-  const big = r ? ['review', `Practise ${r} ${r === 1 ? 'reply' : 'replies'} again`] : next ? [next.id, `${next === CHATS[0] ? 'Start' : 'Next'}: ${next.title}`] : null;
-  page(`${SITE.back ? `<a href="${SITE.back}">All games</a>` : ''}<h1 class="brand"><svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#cb5739" d="M31 13c19 0 20 16 13 21l2 7-9-3c-23 3-27-25-6-25"/><path fill="var(--sea)" stroke="var(--bg)" stroke-width="2" d="M20 1C1 1-3 17 5 25L2 36l12-5C42 36 46 1 20 1Z"/><path stroke="white" stroke-width="4" stroke-linecap="round" d="M11 16h.1m7.4 0h.1m7.4 0h.1"/></svg>Text Back</h1>
-  <p>Practise a short chat in Mandarin, then send one message to a real friend.</p>
-  ${looked && !voice ? '<p class="note">No Mandarin voice found on this device. You can still play by reading.</p>' : ''}${canSave ? '' : '<p class="note">This browser is not saving progress. Private browsing can cause that.</p>'}
+  const r = ready().length, next = L_CHATS.find(c => !S.done[c.id]), sent = Object.values(S.sent).reduce((a, b) => a + b, 0);
+  const big = r ? ['review', `Practise ${r} ${r === 1 ? 'reply' : 'replies'} again`] : next ? [next.id, `${next === L_CHATS[0] ? 'Start' : 'Next'}: ${next.title}`] : null;
+  const back = SITE.back ? (LANG !== 'zh-CN' ? `${SITE.back}?lang=${LANG}` : SITE.back) : '';
+  page(`${back ? `<a href="${back}">All games</a>` : ''}<h1 class="brand"><svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#cb5739" d="M31 13c19 0 20 16 13 21l2 7-9-3c-23 3-27-25-6-25"/><path fill="var(--sea)" stroke="var(--bg)" stroke-width="2" d="M20 1C1 1-3 17 5 25L2 36l12-5C42 36 46 1 20 1Z"/><path stroke="white" stroke-width="4" stroke-linecap="round" d="M11 16h.1m7.4 0h.1m7.4 0h.1"/></svg>Text Back</h1>
+  <p>Practise a short chat in ${P.langName}, then send one message to a real friend.</p>
+  ${looked && !voice ? `<p class="note">No ${P.langName} voice found on this device. You can still play by reading.</p>` : ''}${canSave ? '' : '<p class="note">This browser is not saving progress. Private browsing can cause that.</p>'}
   ${big ? `<button class="main" data-go="${big[0]}">${big[1]}</button>` : '<p class="note">Nothing to repeat today. Send your friend a message instead.</p>'}
   <button class="pick" data-go="phrases"><span>Phrases to copy and send</span>${sent ? `<small>${sent} sent</small>` : ''}</button>
-  ${GROUPS.map(g => inbox(g, next)).join('')}`, 'home');
+  ${L_GROUPS.map(g => inbox(g, next)).join('')}`, 'home');
 }
 function phrases() {
   page(`<button data-go="home" style="align-self:flex-start">Back</button><h1>Phrases to send</h1>
-  <section class="card"><h2>Ask your friend first</h2><div class="phrase"><p>${ASK}</p><div class="row"><button data-copy="${esc(ASK)}">Copy</button>${navigator.share ? `<button data-share="${esc(ASK)}">Share</button>` : ''}</div><div class="out" role="status"></div></div></section>
-  <section class="card"><h2>When you’re stuck</h2>${STUCK.map(card).join('')}</section>
-  <section class="card"><h2>Start a chat</h2>${CHATS.map(c => card(c.send)).join('')}</section>
-  <section class="card"><h2>Good to know</h2><p>To type Chinese on iPhone, add a keyboard in Settings, General, Keyboard: Chinese (Simplified), Pinyin. Type <b>nihao</b> and pick 你好.</p><p>These use simplified characters and Mandarin. Ask which your friend uses, as some people read traditional characters or speak Cantonese.</p></section>`, 'phrases');
+  <section class="card"><h2>Ask your friend first</h2><div class="phrase"><p>${L_ASK}</p><div class="row"><button data-copy="${esc(L_ASK)}">Copy</button>${navigator.share ? `<button data-share="${esc(L_ASK)}">Share</button>` : ''}</div><div class="out" role="status"></div></div></section>
+  <section class="card"><h2>When you’re stuck</h2>${L_STUCK.map(card).join('')}</section>
+  <section class="card"><h2>Start a chat</h2>${L_CHATS.map(c => card(c.send)).join('')}</section>
+  <section class="card"><h2>Good to know</h2>${P.goodToKnow}</section>`, 'phrases');
 }
 
 /* ---------- a chat ---------- */
@@ -130,7 +142,7 @@ function down(animate = false) {
 }
 function step() {
   // A review can switch conversations between replies.
-  const c = R.chat || CHATS.find(chat => chat.lines.includes(R.lines[R.i]));
+  const c = R.chat || L_CHATS.find(chat => chat.lines.includes(R.lines[R.i]));
   if (c && R.current !== c) {
     R.current = c;
     const who = contact(c);
@@ -142,15 +154,15 @@ function step() {
   while (R.i < R.lines.length && R.lines[R.i].f) { bubble(R.lines[R.i]); heard = R.lines[R.i].f; R.i++; }
   if (heard) say(heard, 'f');
   if (R.i >= R.lines.length) return finish();
-  const l = R.lines[R.i], w = words(l.m).map(x => ({ hz: bare(x.hz), py: x.py.replace(/[,.!?“”]/g, '') }));
+  const l = R.lines[R.i], w = lWords(l.m).map(x => ({ hz: lBare(x.hz), py: x.py.replace(/[,.!?“”«»;]/g, '') }));
   R.n++; $('count').textContent = `Reply ${R.n} of ${R.total}`;
-  R.q = { l, w, tray: shuffle([...w, ...(l.no ? words(l.no) : [])]).map((x, id) => ({ ...x, id })), line: [], misses: 0, msg: '', shown: false, need: w.length, noted: new Set() };
+  R.q = { l, w, tray: shuffle([...w, ...(l.no ? lWords(l.no) : [])]).map((x, id) => ({ ...x, id })), line: [], misses: 0, msg: '', shown: false, need: w.length, noted: new Set() };
   compose(R.n > 1);
 }
 function compose(advance = false) {
   // Keep the rack in reach when adding or removing tiles with long hints open.
   const offset = $('say').querySelector('.builder')?.scrollTop || 0;
-  const q = R.q, tile = x => `<button data-t="${x.id}">${esc(x.py)}<small lang="zh-CN">${esc(x.hz)}</small>${q.misses ? `<i>${esc(MEANS[x.hz])}</i>` : ''}</button>`;
+  const q = R.q, tile = x => `<button data-t="${x.id}">${esc(x.py)}<small lang="${P.scriptLang}">${esc(x.hz)}</small>${q.misses ? `<i>${esc(L_MEANS[x.hz])}</i>` : ''}</button>`;
   $('say').innerHTML = `<div class="builder"><p class="goal">Reply: ${esc(q.l.en)}</p>
   ${q.msg ? `<p class="bad" role="status">${q.msg}</p>` : ''}${q.misses && q.l.tip ? `<p class="soft tip">Tip: ${esc(q.l.tip)}</p>` : ''}${q.shown ? `<p>${text3(q.l.m, q.l.en)}</p>` : ''}
   <div class="tiles" id="line" aria-label="Your reply">${q.line.map(tile).join('')}</div>
@@ -162,22 +174,22 @@ function compose(advance = false) {
   if (q.line.length && !q.msg) $('say').querySelector('.builder').scrollTop = offset;
   down(advance);
 }
-// Tell the other Mandarin games which word was missed: the next word of the answer the kept tiles begin.
-const share = (x, ok) => { if (MEANS[x.hz]) try { Shared.note('text-back', { hz: x.hz, py: x.py, en: MEANS[x.hz] }, ok); } catch (e) {} };
+// Tell the other games which word was missed: the next word of the answer the kept tiles begin.
+const share = (x, ok) => { if (L_MEANS[x.hz]) try { Shared.note('text-back', { hz: x.hz, py: x.py, en: L_MEANS[x.hz] }, ok); } catch (e) {} };
 function missed(q, keep) {
-  const s = q.line.slice(0, keep).map(x => x.hz).join(''), right = [bare(hanzi(q.l.m)), ...(q.l.alt || [])], r = right.find(a => a.startsWith(s)) || right[0], rest = r.slice(s.length);
-  const used = q.line.slice(0, keep).map(x => x.hz), left = q.w.filter(x => { const i = used.indexOf(x.hz); if (i < 0) return true; used.splice(i, 1); return false; }), x = left.filter(x => rest.startsWith(x.hz)).sort((a, b) => b.hz.length - a.hz.length)[0];
+  const s = q.line.slice(0, keep).map(x => norm(x.hz)).join(''), right = [norm(lText(q.l.m)), ...(q.l.alt || []).map(norm)], r = right.find(a => a.startsWith(s)) || right[0], rest = r.slice(s.length);
+  const used = q.line.slice(0, keep).map(x => x.hz), left = q.w.filter(x => { const i = used.indexOf(x.hz); if (i < 0) return true; used.splice(i, 1); return false; }), x = left.filter(x => rest.startsWith(norm(x.hz))).sort((a, b) => norm(b.hz).length - norm(a.hz).length)[0];
   if (x && !q.noted.has(x.hz)) { q.noted.add(x.hz); share(x, false); }
 }
 function check() {
-  const q = R.q, got = q.line.map(x => x.hz).join(''), right = [bare(hanzi(q.l.m)), ...(q.l.alt || [])];
+  const q = R.q, got = q.line.map(x => norm(x.hz)).join(''), right = [norm(lText(q.l.m)), ...(q.l.alt || []).map(norm)];
   if (!right.includes(got)) {
     // Keep the words that start a correct reply and return the rest.
-    let keep = 0; q.line.reduce((s, x, i) => { s += x.hz; if (keep === i && right.some(r => r.startsWith(s))) keep = i + 1; return s; }, '');
+    let keep = 0; q.line.reduce((s, x, i) => { s += norm(x.hz); if (keep === i && right.some(r => r.startsWith(s))) keep = i + 1; return s; }, '');
     const short = keep === q.line.length; q.misses++; missed(q, keep); q.line = q.line.slice(0, keep);
     q.msg = short ? 'Good so far, but something is missing.' : keep ? 'The start is right. Try the rest again.' : 'Not quite. Try a different first word.'; compose(); return;
   }
-  const ok = !q.misses; if (ok) { R.clean++; q.w.forEach(x => share(x, true)); } grade(hanzi(q.l.m), ok); bubble(q.l); say(q.l.m, 'm'); R.i++;
+  const ok = !q.misses; if (ok) { R.clean++; q.w.forEach(x => share(x, true)); } grade(lText(q.l.m), ok); bubble(q.l); say(q.l.m, 'm'); R.i++;
   $('say').innerHTML = '<p class="goal">Now say it aloud.</p><div class="row"><button id="again">Hear it again</button><button id="again-slow">Slow</button></div><button class="main" id="next">Continue</button>';
   $('again').onclick = () => say(q.l.m, 'm'); $('again-slow').onclick = () => say(q.l.m, 'm', true); $('next').onclick = step; $('live').textContent = 'Right.'; down();
 }

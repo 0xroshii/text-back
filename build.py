@@ -19,6 +19,8 @@ def page(back):
                        ('ART', 'const ART=' + json.dumps(art, separators=(',', ':')) + ';'),
                        ('SHARED', (r/'shared.js').read_text()),
                        ('CONTENT', (r/'content.js').read_text()),
+                       ('PACK_TH', (r/'packs/th-TH.js').read_text()),
+                       ('PACK_EL', (r/'packs/el-GR.js').read_text()),
                        ('MAIN', (r/'main.js').read_text())):
         assert s.count(f'/*{mark}*/') == 1
         s = s.replace(f'/*{mark}*/', text)
@@ -33,7 +35,7 @@ head = '''<meta name="description" content="Practise short text chats in beginne
 (r/'index.html').write_text(page('').replace('<title>', head + '<title>', 1))
 (r/'dist').mkdir(exist_ok=True)
 offline = page('./index.html').replace('<title>', '<link rel="icon" href="data:,">\n<title>', 1)
-manifest_probe = "if (player && location.protocol !== 'file:') fetch('audio/manifest.json').then(r => r.json()).then(j => { if (j && obj(j.clips) === j.clips) clips = j.clips; }).catch(() => {});"
+manifest_probe = "if (player && location.protocol !== 'file:') fetch(P.manifest).then(r => r.json()).then(j => { if (j && obj(j.clips) === j.clips) clips = j.clips; }).catch(() => {});"
 assert offline.count(manifest_probe) == 1
 offline = offline.replace(manifest_probe, '')
 assert len(offline.encode()) <= 200000, 'Offline page exceeds 200 KB'

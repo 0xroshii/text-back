@@ -1,0 +1,550 @@
+{
+ "version": 1,
+ "lang": "th-TH",
+ "voices": {
+  "f": "th-TH-PremwadeeNeural",
+  "m": "th-TH-NiwatNeural"
+ },
+ "rates": {
+  "normal": "+0%",
+  "slow": "-25%"
+ },
+ "clips": {
+  "f|สวัสดีครับ ไม่ได้เจอกันนานเลย": [
+   "audio/th/f-2df042d60a.mp3",
+   "audio/th/f-2df042d60a-slow.mp3"
+  ],
+  "m|สวัสดีครับ สบายดีไหม": [
+   "audio/th/m-d637b0601c.mp3",
+   "audio/th/m-d637b0601c-slow.mp3"
+  ],
+  "f|สบายดีครับ คุณล่ะ": [
+   "audio/th/f-23b98e66db.mp3",
+   "audio/th/f-23b98e66db-slow.mp3"
+  ],
+  "m|ผมก็สบายดีขอบคุณครับ": [
+   "audio/th/m-eb38dd1741.mp3",
+   "audio/th/m-eb38dd1741-slow.mp3"
+  ],
+  "f|ช่วงนี้ยุ่งไหม": [
+   "audio/th/f-197b81ee76.mp3",
+   "audio/th/f-197b81ee76-slow.mp3"
+  ],
+  "m|ยุ่งนิดหน่อยครับ": [
+   "audio/th/m-5091f52547.mp3",
+   "audio/th/m-5091f52547-slow.mp3"
+  ],
+  "m|สวัสดีครับ ช่วงนี้สบายดีไหม": [
+   "audio/th/m-0471abd209.mp3",
+   "audio/th/m-0471abd209-slow.mp3"
+  ],
+  "f|ทำอะไรอยู่ครับ": [
+   "audio/th/f-fc333301d2.mp3",
+   "audio/th/f-fc333301d2-slow.mp3"
+  ],
+  "m|ผมกำลังเรียนภาษาไทย": [
+   "audio/th/m-8a3a3167fb.mp3",
+   "audio/th/m-8a3a3167fb-slow.mp3"
+  ],
+  "f|จริงเหรอ เก่งมากเลย": [
+   "audio/th/f-07d841822f.mp3",
+   "audio/th/f-07d841822f-slow.mp3"
+  ],
+  "m|ขอบคุณครับ ผมพูดได้นิดหน่อย": [
+   "audio/th/m-77c3c430e3.mp3",
+   "audio/th/m-77c3c430e3-slow.mp3"
+  ],
+  "f|ผมช่วยคุณได้นะ": [
+   "audio/th/f-1e87a26889.mp3",
+   "audio/th/f-1e87a26889-slow.mp3"
+  ],
+  "m|ดีจัง คุยภาษาไทยกับคุณได้ไหม": [
+   "audio/th/m-b239f04674.mp3",
+   "audio/th/m-b239f04674-slow.mp3"
+  ],
+  "f|ได้เลย": [
+   "audio/th/f-7476a54e59.mp3",
+   "audio/th/f-7476a54e59-slow.mp3"
+  ],
+  "m|ถ้าผมพูดผิด ช่วยบอกหน่อยนะ": [
+   "audio/th/m-637e66ed97.mp3",
+   "audio/th/m-637e66ed97-slow.mp3"
+  ],
+  "m|ผมกำลังเรียนภาษาไทย คุยภาษาไทยกับคุณได้ไหม": [
+   "audio/th/m-fd69d5ce6d.mp3",
+   "audio/th/m-fd69d5ce6d-slow.mp3"
+  ],
+  "f|เสาร์อาทิตย์นี้ไปดูหนังกันไหม": [
+   "audio/th/f-b333836bd4.mp3",
+   "audio/th/f-b333836bd4-slow.mp3"
+  ],
+  "m|ขอโทษนะ ผมฟังไม่เข้าใจ": [
+   "audio/th/m-8f68dc1d38.mp3",
+   "audio/th/m-8f68dc1d38-slow.mp3"
+  ],
+  "f|ไม่เป็นไร": [
+   "audio/th/f-e0a814cc4f.mp3",
+   "audio/th/f-e0a814cc4f-slow.mp3"
+  ],
+  "m|พูดอีกทีได้ไหม": [
+   "audio/th/m-ad13ce9172.mp3",
+   "audio/th/m-ad13ce9172-slow.mp3"
+  ],
+  "m|พูดช้าๆหน่อยได้ไหม": [
+   "audio/th/m-357c10a951.mp3",
+   "audio/th/m-357c10a951-slow.mp3"
+  ],
+  "f|เสาร์อาทิตย์ ดูหนัง": [
+   "audio/th/f-de4fb5eb33.mp3",
+   "audio/th/f-de4fb5eb33-slow.mp3"
+  ],
+  "m|คำนี้แปลว่าอะไร": [
+   "audio/th/m-e1bc05fffb.mp3",
+   "audio/th/m-e1bc05fffb-slow.mp3"
+  ],
+  "f|หมายถึงวันเสาร์กับวันอาทิตย์": [
+   "audio/th/f-ab1949a379.mp3",
+   "audio/th/f-ab1949a379-slow.mp3"
+  ],
+  "m|เข้าใจแล้ว ขอบคุณนะ": [
+   "audio/th/m-62a6c2ea6b.mp3",
+   "audio/th/m-62a6c2ea6b-slow.mp3"
+  ],
+  "m|คำนี้ภาษาไทยพูดยังไง": [
+   "audio/th/m-3cff40aa13.mp3",
+   "audio/th/m-3cff40aa13-slow.mp3"
+  ],
+  "f|แอดไลน์กันไหม": [
+   "audio/th/f-57700b111f.mp3",
+   "audio/th/f-57700b111f-slow.mp3"
+  ],
+  "m|ได้เลย เดี๋ยวผมสแกนให้": [
+   "audio/th/m-244952d60a.mp3",
+   "audio/th/m-244952d60a-slow.mp3"
+  ],
+  "f|แอดแล้วนะ รูปโปรไฟล์เป็นแมวเหรอ": [
+   "audio/th/f-2d9e4ab117.mp3",
+   "audio/th/f-2d9e4ab117-slow.mp3"
+  ],
+  "m|ใช่ นั่นแมวของผม": [
+   "audio/th/m-87f12ec8be.mp3",
+   "audio/th/m-87f12ec8be-slow.mp3"
+  ],
+  "f|พิมพ์ภาษาไทยได้ไหม": [
+   "audio/th/f-5081c02bae.mp3",
+   "audio/th/f-5081c02bae-slow.mp3"
+  ],
+  "m|ได้นิดหน่อย แต่พิมพ์ช้ามาก": [
+   "audio/th/m-da1c2ef4b1.mp3",
+   "audio/th/m-da1c2ef4b1-slow.mp3"
+  ],
+  "f|ไม่เป็นไร ส่งเสียงมาก็ได้": [
+   "audio/th/f-ee5e615b4f.mp3",
+   "audio/th/f-ee5e615b4f-slow.mp3"
+  ],
+  "m|แอดไลน์กันไหม": [
+   "audio/th/m-57700b111f.mp3",
+   "audio/th/m-57700b111f-slow.mp3"
+  ],
+  "f|กินข้าวหรือยัง": [
+   "audio/th/f-057458988a.mp3",
+   "audio/th/f-057458988a-slow.mp3"
+  ],
+  "m|กินแล้ว คุณล่ะ": [
+   "audio/th/m-1aad07c64d.mp3",
+   "audio/th/m-1aad07c64d-slow.mp3"
+  ],
+  "f|ยังเลย ชอบกินอะไร": [
+   "audio/th/f-5e66f9db42.mp3",
+   "audio/th/f-5e66f9db42-slow.mp3"
+  ],
+  "m|ผมชอบกินผัดไทยกับก๋วยเตี๋ยว": [
+   "audio/th/m-d3064bca41.mp3",
+   "audio/th/m-d3064bca41-slow.mp3"
+  ],
+  "f|มีร้านอร่อยอยู่ใกล้ๆ": [
+   "audio/th/f-a4977cb573.mp3",
+   "audio/th/f-a4977cb573-slow.mp3"
+  ],
+  "m|ไปกินด้วยกันไหม": [
+   "audio/th/m-2d6c27e3b6.mp3",
+   "audio/th/m-2d6c27e3b6-slow.mp3"
+  ],
+  "f|ไปสิ กินเผ็ดได้ไหม": [
+   "audio/th/f-2ebe3ef302.mp3",
+   "audio/th/f-2ebe3ef302-slow.mp3"
+  ],
+  "m|ได้ แต่ไม่เผ็ดมาก": [
+   "audio/th/m-f114db0207.mp3",
+   "audio/th/m-f114db0207-slow.mp3"
+  ],
+  "m|กินข้าวหรือยัง": [
+   "audio/th/m-057458988a.mp3",
+   "audio/th/m-057458988a-slow.mp3"
+  ],
+  "f|อยู่ร้านชานมแล้ว เอาอะไรดี": [
+   "audio/th/f-0053ada72f.mp3",
+   "audio/th/f-0053ada72f-slow.mp3"
+  ],
+  "m|ขอชานมสองแก้วนะ": [
+   "audio/th/m-033a6b3f96.mp3",
+   "audio/th/m-033a6b3f96-slow.mp3"
+  ],
+  "f|เอาเย็นหรือร้อน": [
+   "audio/th/f-70361a1be0.mp3",
+   "audio/th/f-70361a1be0-slow.mp3"
+  ],
+  "m|เอาเย็น หวานน้อย ขอบคุณนะ": [
+   "audio/th/m-2ad350acb1.mp3",
+   "audio/th/m-2ad350acb1-slow.mp3"
+  ],
+  "f|เอากาแฟด้วยไหม": [
+   "audio/th/f-f400517bf3.mp3",
+   "audio/th/f-f400517bf3-slow.mp3"
+  ],
+  "m|ไม่เอากาแฟ ขอน้ำหนึ่งขวด": [
+   "audio/th/m-4ce0bd844f.mp3",
+   "audio/th/m-4ce0bd844f-slow.mp3"
+  ],
+  "f|ทั้งหมดร้อยยี่สิบบาท อร่อยมาก": [
+   "audio/th/f-2d7c10544d.mp3",
+   "audio/th/f-2d7c10544d-slow.mp3"
+  ],
+  "m|ถูกและอร่อย เดี๋ยวผมโอนเงินให้": [
+   "audio/th/m-b1ec667a66.mp3",
+   "audio/th/m-b1ec667a66-slow.mp3"
+  ],
+  "m|ขอชานมเย็น หวานน้อยหนึ่งแก้ว": [
+   "audio/th/m-43772634b3.mp3",
+   "audio/th/m-43772634b3-slow.mp3"
+  ],
+  "f|พรุ่งนี้ว่างไหม": [
+   "audio/th/f-8ae9b5c740.mp3",
+   "audio/th/f-8ae9b5c740-slow.mp3"
+  ],
+  "m|พรุ่งนี้บ่ายว่างครับ": [
+   "audio/th/m-69a7e2b732.mp3",
+   "audio/th/m-69a7e2b732-slow.mp3"
+  ],
+  "f|ดีเลย โทรคุยกันนะ": [
+   "audio/th/f-3c83b426ba.mp3",
+   "audio/th/f-3c83b426ba-slow.mp3"
+  ],
+  "m|ได้ กี่โมงดี": [
+   "audio/th/m-c1b67fac59.mp3",
+   "audio/th/m-c1b67fac59-slow.mp3"
+  ],
+  "f|บ่ายสามโมงโอเคไหม": [
+   "audio/th/f-6c48aea9b3.mp3",
+   "audio/th/f-6c48aea9b3-slow.mp3"
+  ],
+  "m|บ่ายสามโมงได้เลย พรุ่งนี้คุยกัน": [
+   "audio/th/m-d9cd141c95.mp3",
+   "audio/th/m-d9cd141c95-slow.mp3"
+  ],
+  "m|เสาร์อาทิตย์นี้ว่างไหม": [
+   "audio/th/m-6050612564.mp3",
+   "audio/th/m-6050612564-slow.mp3"
+  ],
+  "f|วันนี้เป็นยังไงบ้าง": [
+   "audio/th/f-c5a514b29e.mp3",
+   "audio/th/f-c5a514b29e-slow.mp3"
+  ],
+  "m|วันนี้เหนื่อยนิดหน่อย": [
+   "audio/th/m-a8d59ecd73.mp3",
+   "audio/th/m-a8d59ecd73-slow.mp3"
+  ],
+  "f|งานเยอะเหรอ": [
+   "audio/th/f-d945368632.mp3",
+   "audio/th/f-d945368632-slow.mp3"
+  ],
+  "m|ใช่ วันนี้งานเยอะมาก": [
+   "audio/th/m-397dde5fb6.mp3",
+   "audio/th/m-397dde5fb6-slow.mp3"
+  ],
+  "f|พักผ่อนเยอะๆนะ ดึกแล้ว": [
+   "audio/th/f-24fd5f94fe.mp3",
+   "audio/th/f-24fd5f94fe-slow.mp3"
+  ],
+  "m|ขอบคุณที่ช่วยสอนภาษาไทย ฝันดีนะ": [
+   "audio/th/m-3dd5236ac4.mp3",
+   "audio/th/m-3dd5236ac4-slow.mp3"
+  ],
+  "m|วันนี้เป็นยังไงบ้าง": [
+   "audio/th/m-c5a514b29e.mp3",
+   "audio/th/m-c5a514b29e-slow.mp3"
+  ],
+  "f|เพิ่งเลิกงานเลย อยู่ที่ไหน": [
+   "audio/th/f-53a4bd3f71.mp3",
+   "audio/th/f-53a4bd3f71-slow.mp3"
+  ],
+  "m|ผมอยู่ฮาวายครับ": [
+   "audio/th/m-609c20e541.mp3",
+   "audio/th/m-609c20e541-slow.mp3"
+  ],
+  "f|ที่ฮาวายอากาศดีไหม": [
+   "audio/th/f-74aa44a4d9.mp3",
+   "audio/th/f-74aa44a4d9-slow.mp3"
+  ],
+  "m|อากาศดีมาก แต่คิดถึงกรุงเทพ": [
+   "audio/th/m-bd9afe3403.mp3",
+   "audio/th/m-bd9afe3403-slow.mp3"
+  ],
+  "f|จะกลับมาเมื่อไหร่": [
+   "audio/th/f-17dda484c0.mp3",
+   "audio/th/f-17dda484c0-slow.mp3"
+  ],
+  "m|ยังไม่รู้เลย": [
+   "audio/th/m-1f9bd9e1ea.mp3",
+   "audio/th/m-1f9bd9e1ea-slow.mp3"
+  ],
+  "m|ที่กรุงเทพอากาศเป็นยังไง": [
+   "audio/th/m-c4b00d306b.mp3",
+   "audio/th/m-c4b00d306b-slow.mp3"
+  ],
+  "f|คุณเลี้ยงสัตว์เลี้ยงไหม": [
+   "audio/th/f-6ce8927c32.mp3",
+   "audio/th/f-6ce8927c32-slow.mp3"
+  ],
+  "m|มี ผมมีแมวสองตัว": [
+   "audio/th/m-acd80aa7a5.mp3",
+   "audio/th/m-acd80aa7a5-slow.mp3"
+  ],
+  "f|ส่งรูปมาดูหน่อย": [
+   "audio/th/f-faf01ef2c6.mp3",
+   "audio/th/f-faf01ef2c6-slow.mp3"
+  ],
+  "m|ตัวนี้พี่ชาย ตัวนั้นน้องสาว": [
+   "audio/th/m-3a0a098495.mp3",
+   "audio/th/m-3a0a098495-slow.mp3"
+  ],
+  "f|น่ารักมาก": [
+   "audio/th/f-0f1a5f34e7.mp3",
+   "audio/th/f-0f1a5f34e7-slow.mp3"
+  ],
+  "m|ขอบคุณนะ น่ารักแต่ขี้เกียจมาก": [
+   "audio/th/m-39e2ad64d9.mp3",
+   "audio/th/m-39e2ad64d9-slow.mp3"
+  ],
+  "f|แล้วมีหมาไหม": [
+   "audio/th/f-c1b42f913c.mp3",
+   "audio/th/f-c1b42f913c-slow.mp3"
+  ],
+  "m|ชอบนะ แต่ไม่มีหมา": [
+   "audio/th/m-397bb7945b.mp3",
+   "audio/th/m-397bb7945b-slow.mp3"
+  ],
+  "m|ผมมีแมวสองตัว น่ารักมาก": [
+   "audio/th/m-8fdcdd5498.mp3",
+   "audio/th/m-8fdcdd5498-slow.mp3"
+  ],
+  "f|สวัสดีครับ อาหารใกล้ถึงหรือยัง": [
+   "audio/th/f-5410085418.mp3",
+   "audio/th/f-5410085418-slow.mp3"
+  ],
+  "m|ใกล้ถึงแล้วครับ กำลังไป": [
+   "audio/th/m-c8f66a4b30.mp3",
+   "audio/th/m-c8f66a4b30-slow.mp3"
+  ],
+  "f|ผมอยู่ตึกบีชั้นสาม": [
+   "audio/th/f-ba9c5f91b6.mp3",
+   "audio/th/f-ba9c5f91b6-slow.mp3"
+  ],
+  "m|ขอโทษครับ ผมหาตึกไม่เจอ": [
+   "audio/th/m-0c7ea2e333.mp3",
+   "audio/th/m-0c7ea2e333-slow.mp3"
+  ],
+  "f|เดี๋ยวผมลงไปรับนะ": [
+   "audio/th/f-c6c3ac7cd2.mp3",
+   "audio/th/f-c6c3ac7cd2-slow.mp3"
+  ],
+  "m|ไม่ต้องครับ เจอแล้ว": [
+   "audio/th/m-ad7ee83b7f.mp3",
+   "audio/th/m-ad7ee83b7f-slow.mp3"
+  ],
+  "f|วางไว้ไหนครับ": [
+   "audio/th/f-a0dfd50fca.mp3",
+   "audio/th/f-a0dfd50fca-slow.mp3"
+  ],
+  "m|วางอาหารไว้หน้าประตูแล้วครับ": [
+   "audio/th/m-49b1e4b196.mp3",
+   "audio/th/m-49b1e4b196-slow.mp3"
+  ],
+  "f|คุณทำงานอะไรครับ": [
+   "audio/th/f-f8959a6b3f.mp3",
+   "audio/th/f-f8959a6b3f-slow.mp3"
+  ],
+  "m|ผมกำลังทำโปรเจกต์เอไอ": [
+   "audio/th/m-ae7db2ad97.mp3",
+   "audio/th/m-ae7db2ad97-slow.mp3"
+  ],
+  "f|เจ๋งมาก ยากไหม": [
+   "audio/th/f-f40835fb5c.mp3",
+   "audio/th/f-f40835fb5c-slow.mp3"
+  ],
+  "m|ยากนิดหน่อย แต่สนุกมาก": [
+   "audio/th/m-7e420ee39e.mp3",
+   "audio/th/m-7e420ee39e-slow.mp3"
+  ],
+  "f|ทำงานที่บ้านทุกวันเหรอ": [
+   "audio/th/f-77d862ef35.mp3",
+   "audio/th/f-77d862ef35-slow.mp3"
+  ],
+  "m|ใช่ เขียนโค้ดที่บ้านทุกวัน": [
+   "audio/th/m-8cb48664d8.mp3",
+   "audio/th/m-8cb48664d8-slow.mp3"
+  ],
+  "m|ผมเขียนโค้ดที่บ้านทุกวัน": [
+   "audio/th/m-efa456261e.mp3",
+   "audio/th/m-efa456261e-slow.mp3"
+  ],
+  "f|ดื่มกาแฟไหม": [
+   "audio/th/f-669bd7abe8.mp3",
+   "audio/th/f-669bd7abe8-slow.mp3"
+  ],
+  "m|ผมไม่ดื่มกาแฟ ดื่มชา": [
+   "audio/th/m-74dd4ce1ab.mp3",
+   "audio/th/m-74dd4ce1ab-slow.mp3"
+  ],
+  "f|เมื่อวานไปยิมไหม": [
+   "audio/th/f-06a008c721.mp3",
+   "audio/th/f-06a008c721-slow.mp3"
+  ],
+  "m|เมื่อวานไม่ได้ไป ฝนตก": [
+   "audio/th/m-76f748a43e.mp3",
+   "audio/th/m-76f748a43e-slow.mp3"
+  ],
+  "f|เย็นนี้ไปด้วยกันได้ไหม": [
+   "audio/th/f-bb522ca1b6.mp3",
+   "audio/th/f-bb522ca1b6-slow.mp3"
+  ],
+  "m|วันนี้ไปไม่ได้ ต้องทำงาน": [
+   "audio/th/m-7958732c4f.mp3",
+   "audio/th/m-7958732c4f-slow.mp3"
+  ],
+  "f|ร้านนี้แพงไหม": [
+   "audio/th/f-6973077ac7.mp3",
+   "audio/th/f-6973077ac7-slow.mp3"
+  ],
+  "m|ไม่แพงเลย": [
+   "audio/th/m-f9ebad9a0f.mp3",
+   "audio/th/m-f9ebad9a0f-slow.mp3"
+  ],
+  "f|สั่งกาแฟกี่แก้ว": [
+   "audio/th/f-f944d1f3bb.mp3",
+   "audio/th/f-f944d1f3bb-slow.mp3"
+  ],
+  "m|เอากาแฟเย็นสองแก้ว": [
+   "audio/th/m-6021be131b.mp3",
+   "audio/th/m-6021be131b-slow.mp3"
+  ],
+  "f|แล้วขนมอันไหนดี": [
+   "audio/th/f-6a57420613.mp3",
+   "audio/th/f-6a57420613-slow.mp3"
+  ],
+  "m|ขออันนี้สองอัน": [
+   "audio/th/m-cd82794bd5.mp3",
+   "audio/th/m-cd82794bd5-slow.mp3"
+  ],
+  "f|เพื่อนคุณมีแมวกี่ตัว": [
+   "audio/th/f-84cf3b7486.mp3",
+   "audio/th/f-84cf3b7486-slow.mp3"
+  ],
+  "m|เขามีแมวสามตัว": [
+   "audio/th/m-efd6c2e5a9.mp3",
+   "audio/th/m-efd6c2e5a9-slow.mp3"
+  ],
+  "f|เอาถุงเล็กหรือใหญ่": [
+   "audio/th/f-d68b11d8eb.mp3",
+   "audio/th/f-d68b11d8eb-slow.mp3"
+  ],
+  "m|ขออันใหญ่หน่อยนะ": [
+   "audio/th/m-1b34f021f0.mp3",
+   "audio/th/m-1b34f021f0-slow.mp3"
+  ],
+  "m|ขออันนี้หนึ่งอันครับ": [
+   "audio/th/m-62c8c1afc8.mp3",
+   "audio/th/m-62c8c1afc8-slow.mp3"
+  ],
+  "f|ทำอะไรอยู่": [
+   "audio/th/f-60411aa209.mp3",
+   "audio/th/f-60411aa209-slow.mp3"
+  ],
+  "m|ผมกำลังกินข้าว": [
+   "audio/th/m-3db892deca.mp3",
+   "audio/th/m-3db892deca-slow.mp3"
+  ],
+  "f|กินเสร็จหรือยัง": [
+   "audio/th/f-963355e4d3.mp3",
+   "audio/th/f-963355e4d3-slow.mp3"
+  ],
+  "m|กินเสร็จแล้ว": [
+   "audio/th/m-ef6b498636.mp3",
+   "audio/th/m-ef6b498636-slow.mp3"
+  ],
+  "f|ออกมาหรือยัง": [
+   "audio/th/f-052cea96b5.mp3",
+   "audio/th/f-052cea96b5-slow.mp3"
+  ],
+  "m|กำลังไป ใกล้ถึงแล้ว": [
+   "audio/th/m-3bd9b0f201.mp3",
+   "audio/th/m-3bd9b0f201-slow.mp3"
+  ],
+  "f|ข้างนอกฝนตกไหม": [
+   "audio/th/f-f6a80d7b82.mp3",
+   "audio/th/f-f6a80d7b82-slow.mp3"
+  ],
+  "m|ฝนตกแล้ว": [
+   "audio/th/m-bf8d9e9fca.mp3",
+   "audio/th/m-bf8d9e9fca-slow.mp3"
+  ],
+  "f|ร้านนี้อร่อยไหม": [
+   "audio/th/f-783ba66df4.mp3",
+   "audio/th/f-783ba66df4-slow.mp3"
+  ],
+  "m|อร่อยมาก คุณชอบไหม": [
+   "audio/th/m-5f922c45cd.mp3",
+   "audio/th/m-5f922c45cd-slow.mp3"
+  ],
+  "f|ชอบมาก เมื่อวานคุณนอนดึกเหรอ": [
+   "audio/th/f-baf044e07a.mp3",
+   "audio/th/f-baf044e07a-slow.mp3"
+  ],
+  "m|ใช่ วันนี้นอนพอหรือเปล่า": [
+   "audio/th/m-1fc2420283.mp3",
+   "audio/th/m-1fc2420283-slow.mp3"
+  ],
+  "f|นอนพอแล้ว แล้วคุณเหนื่อยหรือเปล่า": [
+   "audio/th/f-3ce5345825.mp3",
+   "audio/th/f-3ce5345825-slow.mp3"
+  ],
+  "m|ไม่เหนื่อยครับ คุณกินข้าวหรือยัง": [
+   "audio/th/m-2f3c2d8a3f.mp3",
+   "audio/th/m-2f3c2d8a3f-slow.mp3"
+  ],
+  "f|ยังเลย ไปกินกันเถอะ": [
+   "audio/th/f-fcc0080318.mp3",
+   "audio/th/f-fcc0080318-slow.mp3"
+  ],
+  "m|ไปเลย คุณพร้อมหรือเปล่า": [
+   "audio/th/m-68cda58883.mp3",
+   "audio/th/m-68cda58883-slow.mp3"
+  ],
+  "m|วันนี้เหนื่อยหรือเปล่า": [
+   "audio/th/m-22998bd902.mp3",
+   "audio/th/m-22998bd902-slow.mp3"
+  ],
+  "m|ขอโทษนะ ผมอ่านไม่เข้าใจ": [
+   "audio/th/m-ec9e8c84f2.mp3",
+   "audio/th/m-ec9e8c84f2-slow.mp3"
+  ],
+  "m|ผมพูดถูกไหม": [
+   "audio/th/m-3806d4de41.mp3",
+   "audio/th/m-3806d4de41-slow.mp3"
+  ],
+  "m|รอแป๊บหนึ่งนะ": [
+   "audio/th/m-fb3f35aee0.mp3",
+   "audio/th/m-fb3f35aee0-slow.mp3"
+  ]
+ }
+}

@@ -1,0 +1,534 @@
+{
+ "version": 1,
+ "lang": "el-GR",
+ "voices": {
+  "f": "el-GR-AthinaNeural",
+  "m": "el-GR-NestorasNeural"
+ },
+ "rates": {
+  "normal": "+0%",
+  "slow": "-25%"
+ },
+ "clips": {
+  "f|Γεια σου! Πόσος καιρός!": [
+   "audio/el/f-868dcd239c.mp3",
+   "audio/el/f-868dcd239c-slow.mp3"
+  ],
+  "m|Γεια σου! Τι κάνεις;": [
+   "audio/el/m-d3a9364a85.mp3",
+   "audio/el/m-d3a9364a85-slow.mp3"
+  ],
+  "f|Πολύ καλά, εσύ;": [
+   "audio/el/f-269644d1b0.mp3",
+   "audio/el/f-269644d1b0-slow.mp3"
+  ],
+  "m|Καλά είμαι, ευχαριστώ!": [
+   "audio/el/m-8890cc4665.mp3",
+   "audio/el/m-8890cc4665-slow.mp3"
+  ],
+  "f|Έχεις πολλή δουλειά αυτόν τον καιρό;": [
+   "audio/el/f-12451e1cda.mp3",
+   "audio/el/f-12451e1cda-slow.mp3"
+  ],
+  "m|Ναι, έχω λίγη δουλειά.": [
+   "audio/el/m-b11a57fe4d.mp3",
+   "audio/el/m-b11a57fe4d-slow.mp3"
+  ],
+  "f|Τι κάνεις τώρα;": [
+   "audio/el/f-c21140d6b5.mp3",
+   "audio/el/f-c21140d6b5-slow.mp3"
+  ],
+  "m|Μαθαίνω ελληνικά!": [
+   "audio/el/m-304c6c56a1.mp3",
+   "audio/el/m-304c6c56a1-slow.mp3"
+  ],
+  "f|Σοβαρά; Μπράβο!": [
+   "audio/el/f-6a92987813.mp3",
+   "audio/el/f-6a92987813-slow.mp3"
+  ],
+  "m|Ευχαριστώ! Μιλάω λίγο ελληνικά.": [
+   "audio/el/m-658bbd2224.mp3",
+   "audio/el/m-658bbd2224-slow.mp3"
+  ],
+  "f|Μπορώ να σε βοηθήσω!": [
+   "audio/el/f-130e7b1e7c.mp3",
+   "audio/el/f-130e7b1e7c-slow.mp3"
+  ],
+  "m|Τέλεια! Μπορώ να μιλάω ελληνικά μαζί σου;": [
+   "audio/el/m-bd17d53a42.mp3",
+   "audio/el/m-bd17d53a42-slow.mp3"
+  ],
+  "f|Φυσικά!": [
+   "audio/el/f-758b17cfc0.mp3",
+   "audio/el/f-758b17cfc0-slow.mp3"
+  ],
+  "m|Αν κάνω λάθος, πες μου.": [
+   "audio/el/m-d35077f6b5.mp3",
+   "audio/el/m-d35077f6b5-slow.mp3"
+  ],
+  "m|Μαθαίνω ελληνικά! Μπορώ να μιλάω μαζί σου;": [
+   "audio/el/m-85da02a42b.mp3",
+   "audio/el/m-85da02a42b-slow.mp3"
+  ],
+  "f|Πάμε σινεμά το Σαββατοκύριακο;": [
+   "audio/el/f-ab35ae23f9.mp3",
+   "audio/el/f-ab35ae23f9-slow.mp3"
+  ],
+  "m|Συγγνώμη, δεν κατάλαβα.": [
+   "audio/el/m-93bbc82416.mp3",
+   "audio/el/m-93bbc82416-slow.mp3"
+  ],
+  "f|Δεν πειράζει!": [
+   "audio/el/f-f5ac5c85bf.mp3",
+   "audio/el/f-f5ac5c85bf-slow.mp3"
+  ],
+  "m|Μπορείς να το πεις ξανά;": [
+   "audio/el/m-a2fd3558fa.mp3",
+   "audio/el/m-a2fd3558fa-slow.mp3"
+  ],
+  "f|Σινεμά το Σαββατοκύριακο;": [
+   "audio/el/f-e53e05c805.mp3",
+   "audio/el/f-e53e05c805-slow.mp3"
+  ],
+  "m|Πιο αργά, παρακαλώ.": [
+   "audio/el/m-b32bf5cd79.mp3",
+   "audio/el/m-b32bf5cd79-slow.mp3"
+  ],
+  "f|Σαββατοκύριακο, ταινία.": [
+   "audio/el/f-fca07601f5.mp3",
+   "audio/el/f-fca07601f5-slow.mp3"
+  ],
+  "m|Τι σημαίνει αυτή η λέξη;": [
+   "audio/el/m-0779b79ca7.mp3",
+   "audio/el/m-0779b79ca7-slow.mp3"
+  ],
+  "f|Σημαίνει Σάββατο και Κυριακή.": [
+   "audio/el/f-3d18e5923e.mp3",
+   "audio/el/f-3d18e5923e-slow.mp3"
+  ],
+  "m|Κατάλαβα, ευχαριστώ!": [
+   "audio/el/m-cf61652645.mp3",
+   "audio/el/m-cf61652645-slow.mp3"
+  ],
+  "m|Πώς λέγεται αυτό στα ελληνικά;": [
+   "audio/el/m-7d310d923e.mp3",
+   "audio/el/m-7d310d923e-slow.mp3"
+  ],
+  "f|Έχεις WhatsApp;": [
+   "audio/el/f-3569913925.mp3",
+   "audio/el/f-3569913925-slow.mp3"
+  ],
+  "m|Ναι, σου στέλνω τον αριθμό μου.": [
+   "audio/el/m-e524fea00d.mp3",
+   "audio/el/m-e524fea00d-slow.mp3"
+  ],
+  "f|Τέλεια! Η φωτογραφία σου είναι γάτα;": [
+   "audio/el/f-f2b876cda5.mp3",
+   "audio/el/f-f2b876cda5-slow.mp3"
+  ],
+  "m|Ναι, είναι η γάτα μου.": [
+   "audio/el/m-6240593411.mp3",
+   "audio/el/m-6240593411-slow.mp3"
+  ],
+  "f|Γράφεις εύκολα στα ελληνικά;": [
+   "audio/el/f-79847a732d.mp3",
+   "audio/el/f-79847a732d-slow.mp3"
+  ],
+  "m|Γράφω λίγο αργά, αλλά προσπαθώ!": [
+   "audio/el/m-c60e518504.mp3",
+   "audio/el/m-c60e518504-slow.mp3"
+  ],
+  "m|Σου στέλνω μήνυμα στο WhatsApp!": [
+   "audio/el/m-f7e0b0fa8f.mp3",
+   "audio/el/m-f7e0b0fa8f-slow.mp3"
+  ],
+  "f|Είμαι στο καφέ. Θέλεις κάτι;": [
+   "audio/el/f-446841ed5f.mp3",
+   "audio/el/f-446841ed5f-slow.mp3"
+  ],
+  "m|Θέλω έναν φρέντο εσπρέσο, μέτριο.": [
+   "audio/el/m-5d5f6ce035.mp3",
+   "audio/el/m-5d5f6ce035-slow.mp3"
+  ],
+  "f|Με γάλα ή σκέτο;": [
+   "audio/el/f-b2b4842867.mp3",
+   "audio/el/f-b2b4842867-slow.mp3"
+  ],
+  "m|Με λίγο γάλα, ευχαριστώ!": [
+   "audio/el/m-52defb0556.mp3",
+   "audio/el/m-52defb0556-slow.mp3"
+  ],
+  "f|Θέλεις και ένα νερό;": [
+   "audio/el/f-489535d245.mp3",
+   "audio/el/f-489535d245-slow.mp3"
+  ],
+  "m|Ναι, ένα κρύο νερό, παρακαλώ.": [
+   "audio/el/m-00650c5bda.mp3",
+   "audio/el/m-00650c5bda-slow.mp3"
+  ],
+  "f|Κάνει τέσσερα ευρώ.": [
+   "audio/el/f-14bcecc5a7.mp3",
+   "audio/el/f-14bcecc5a7-slow.mp3"
+  ],
+  "m|Ευχαριστώ! Εγώ πληρώνω σήμερα!": [
+   "audio/el/m-40dc58f95a.mp3",
+   "audio/el/m-40dc58f95a-slow.mp3"
+  ],
+  "m|Θέλω έναν καφέ μέτριο, παρακαλώ.": [
+   "audio/el/m-0ae0aff4e8.mp3",
+   "audio/el/m-0ae0aff4e8-slow.mp3"
+  ],
+  "f|Πεινάς; Πάμε για φαγητό;": [
+   "audio/el/f-26e6eb120b.mp3",
+   "audio/el/f-26e6eb120b-slow.mp3"
+  ],
+  "m|Ναι, πεινάω πολύ!": [
+   "audio/el/m-5bd601d604.mp3",
+   "audio/el/m-5bd601d604-slow.mp3"
+  ],
+  "f|Τι σου αρέσει να τρως;": [
+   "audio/el/f-61368b5b7e.mp3",
+   "audio/el/f-61368b5b7e-slow.mp3"
+  ],
+  "m|Μου αρέσει το σουβλάκι και η χωριάτικη.": [
+   "audio/el/m-6fafd433af.mp3",
+   "audio/el/m-6fafd433af-slow.mp3"
+  ],
+  "f|Ξέρω μια πολύ καλή ταβέρνα.": [
+   "audio/el/f-dc99fb58db.mp3",
+   "audio/el/f-dc99fb58db-slow.mp3"
+  ],
+  "m|Πάμε μαζί απόψε!": [
+   "audio/el/m-54871b6ba5.mp3",
+   "audio/el/m-54871b6ba5-slow.mp3"
+  ],
+  "f|Σου αρέσουν τα καυτερά;": [
+   "audio/el/f-b8559a9be8.mp3",
+   "audio/el/f-b8559a9be8-slow.mp3"
+  ],
+  "m|Λίγο, αλλά όχι πολύ καυτερό.": [
+   "audio/el/m-9f5454e455.mp3",
+   "audio/el/m-9f5454e455-slow.mp3"
+  ],
+  "m|Πάμε για φαγητό απόψε;": [
+   "audio/el/m-efeb8b118b.mp3",
+   "audio/el/m-efeb8b118b-slow.mp3"
+  ],
+  "f|Έχεις χρόνο αύριο;": [
+   "audio/el/f-656e9e838c.mp3",
+   "audio/el/f-656e9e838c-slow.mp3"
+  ],
+  "m|Αύριο το απόγευμα έχω χρόνο.": [
+   "audio/el/m-572248a366.mp3",
+   "audio/el/m-572248a366-slow.mp3"
+  ],
+  "f|Ωραία! Μπορούμε να μιλήσουμε;": [
+   "audio/el/f-65a211bc9f.mp3",
+   "audio/el/f-65a211bc9f-slow.mp3"
+  ],
+  "m|Ναι, τι ώρα να μιλήσουμε;": [
+   "audio/el/m-a57f79fe9f.mp3",
+   "audio/el/m-a57f79fe9f-slow.mp3"
+  ],
+  "f|Στις πέντε είναι εντάξει;": [
+   "audio/el/f-625495c601.mp3",
+   "audio/el/f-625495c601-slow.mp3"
+  ],
+  "m|Στις πέντε είναι τέλεια! Τα λέμε αύριο!": [
+   "audio/el/m-f9256c1394.mp3",
+   "audio/el/m-f9256c1394-slow.mp3"
+  ],
+  "m|Έχεις χρόνο το Σαββατοκύριακο;": [
+   "audio/el/m-42a66b92dc.mp3",
+   "audio/el/m-42a66b92dc-slow.mp3"
+  ],
+  "f|Είναι αργά τώρα. Πάω για ύπνο.": [
+   "audio/el/f-445c763885.mp3",
+   "audio/el/f-445c763885-slow.mp3"
+  ],
+  "m|Εντάξει, καλή ξεκούραση!": [
+   "audio/el/m-c2c94dccb4.mp3",
+   "audio/el/m-c2c94dccb4-slow.mp3"
+  ],
+  "f|Χάρηκα πολύ που μιλήσαμε!": [
+   "audio/el/f-de2ffdd7f6.mp3",
+   "audio/el/f-de2ffdd7f6-slow.mp3"
+  ],
+  "m|Κι εγώ χάρηκα πολύ!": [
+   "audio/el/m-52f80eac03.mp3",
+   "audio/el/m-52f80eac03-slow.mp3"
+  ],
+  "f|Ευχαριστώ για το μήνυμα! Καληνύχτα!": [
+   "audio/el/f-34dc040d7b.mp3",
+   "audio/el/f-34dc040d7b-slow.mp3"
+  ],
+  "m|Ευχαριστώ για τη βοήθεια. Καληνύχτα!": [
+   "audio/el/m-5f0df63a6e.mp3",
+   "audio/el/m-5f0df63a6e-slow.mp3"
+  ],
+  "m|Ευχαριστώ για τη βοήθεια! Καληνύχτα!": [
+   "audio/el/m-9489a44a64.mp3",
+   "audio/el/m-9489a44a64-slow.mp3"
+  ],
+  "f|Μόλις τελείωσα τη δουλειά. Πού μένεις;": [
+   "audio/el/f-7be2409b43.mp3",
+   "audio/el/f-7be2409b43-slow.mp3"
+  ],
+  "m|Μένω στη Χαβάη.": [
+   "audio/el/m-3ba402c7df.mp3",
+   "audio/el/m-3ba402c7df-slow.mp3"
+  ],
+  "f|Τι ώρα είναι εκεί τώρα;": [
+   "audio/el/f-dc89d61bd2.mp3",
+   "audio/el/f-dc89d61bd2-slow.mp3"
+  ],
+  "m|Εδώ είναι πρωί. Τι ώρα είναι στην Αθήνα;": [
+   "audio/el/m-d229f20f5e.mp3",
+   "audio/el/m-d229f20f5e-slow.mp3"
+  ],
+  "f|Εδώ είναι βράδυ. Πώς είναι ο καιρός;": [
+   "audio/el/f-efc19daac2.mp3",
+   "audio/el/f-efc19daac2-slow.mp3"
+  ],
+  "m|Έχει ήλιο! Μου λείπει η Ελλάδα!": [
+   "audio/el/m-deb3b263d8.mp3",
+   "audio/el/m-deb3b263d8-slow.mp3"
+  ],
+  "m|Πώς είναι ο καιρός στην Αθήνα σήμερα;": [
+   "audio/el/m-e12eb325eb.mp3",
+   "audio/el/m-e12eb325eb-slow.mp3"
+  ],
+  "f|Έχεις κατοικίδια;": [
+   "audio/el/f-4925630813.mp3",
+   "audio/el/f-4925630813-slow.mp3"
+  ],
+  "m|Ναι, έχω δύο γάτες.": [
+   "audio/el/m-4a8a3b8a3f.mp3",
+   "audio/el/m-4a8a3b8a3f-slow.mp3"
+  ],
+  "f|Δείξε μου φωτογραφία!": [
+   "audio/el/f-0c8cab8c6b.mp3",
+   "audio/el/f-0c8cab8c6b-slow.mp3"
+  ],
+  "m|Οριστέ! Είναι πολύ γλυκές και τεμπέλες.": [
+   "audio/el/m-de5a31b4bd.mp3",
+   "audio/el/m-de5a31b4bd-slow.mp3"
+  ],
+  "f|Αχ, τι όμορφες! Σου αρέσουν οι σκύλοι;": [
+   "audio/el/f-6cf55ffca9.mp3",
+   "audio/el/f-6cf55ffca9-slow.mp3"
+  ],
+  "m|Μου αρέσουν, αλλά δεν έχω σκύλο.": [
+   "audio/el/m-ca1fc52355.mp3",
+   "audio/el/m-ca1fc52355-slow.mp3"
+  ],
+  "m|Έχω δύο γάτες, είναι πολύ γλυκές!": [
+   "audio/el/m-c4a590d062.mp3",
+   "audio/el/m-c4a590d062-slow.mp3"
+  ],
+  "f|Γεια σου, έρχεται το φαγητό;": [
+   "audio/el/f-7e9ab7454c.mp3",
+   "audio/el/f-7e9ab7454c-slow.mp3"
+  ],
+  "m|Έρχομαι τώρα, είμαι στον δρόμο.": [
+   "audio/el/m-702566bf81.mp3",
+   "audio/el/m-702566bf81-slow.mp3"
+  ],
+  "f|Εντάξει, μένω στον τρίτο όροφο.": [
+   "audio/el/f-c61cf7a14d.mp3",
+   "audio/el/f-c61cf7a14d-slow.mp3"
+  ],
+  "m|Συγγνώμη, δεν βρίσκω την είσοδο.": [
+   "audio/el/m-0e18ab4869.mp3",
+   "audio/el/m-0e18ab4869-slow.mp3"
+  ],
+  "f|Κατεβαίνω εγώ τώρα.": [
+   "audio/el/f-47f4e77fc9.mp3",
+   "audio/el/f-47f4e77fc9-slow.mp3"
+  ],
+  "m|Δεν χρειάζεται, τη βρήκα!": [
+   "audio/el/m-04b763f0ad.mp3",
+   "audio/el/m-04b763f0ad-slow.mp3"
+  ],
+  "f|Πού το άφησες;": [
+   "audio/el/f-6432d19931.mp3",
+   "audio/el/f-6432d19931-slow.mp3"
+  ],
+  "m|Άφησα το φαγητό στην πόρτα.": [
+   "audio/el/m-d504c17dd0.mp3",
+   "audio/el/m-d504c17dd0-slow.mp3"
+  ],
+  "f|Τι δουλειά κάνεις;": [
+   "audio/el/f-113a04219c.mp3",
+   "audio/el/f-113a04219c-slow.mp3"
+  ],
+  "m|Φτιάχνω μια εφαρμογή με τεχνητή νοημοσύνη.": [
+   "audio/el/m-8675aa64ea.mp3",
+   "audio/el/m-8675aa64ea-slow.mp3"
+  ],
+  "f|Τι ωραία! Είναι δύσκολο;": [
+   "audio/el/f-c585919f50.mp3",
+   "audio/el/f-c585919f50-slow.mp3"
+  ],
+  "m|Λίγο δύσκολο, αλλά πολύ ενδιαφέρον.": [
+   "audio/el/m-214ba1035e.mp3",
+   "audio/el/m-214ba1035e-slow.mp3"
+  ],
+  "f|Δουλεύεις από το σπίτι;": [
+   "audio/el/f-c3112d5dd5.mp3",
+   "audio/el/f-c3112d5dd5-slow.mp3"
+  ],
+  "m|Ναι, δουλεύω από το σπίτι στον υπολογιστή.": [
+   "audio/el/m-98e3339e04.mp3",
+   "audio/el/m-98e3339e04-slow.mp3"
+  ],
+  "m|Δουλεύω από το σπίτι στον υπολογιστή.": [
+   "audio/el/m-02fea0bbd9.mp3",
+   "audio/el/m-02fea0bbd9-slow.mp3"
+  ],
+  "f|Πίνεις καφέ;": [
+   "audio/el/f-6bc09929a1.mp3",
+   "audio/el/f-6bc09929a1-slow.mp3"
+  ],
+  "m|Δεν πίνω καφέ, πίνω τσάι.": [
+   "audio/el/m-b143021b2d.mp3",
+   "audio/el/m-b143021b2d-slow.mp3"
+  ],
+  "f|Πήγες χθες στο γυμναστήριο;": [
+   "audio/el/f-8659bec1d4.mp3",
+   "audio/el/f-8659bec1d4-slow.mp3"
+  ],
+  "m|Δεν πήγα χθες, έβρεχε.": [
+   "audio/el/m-1e79976f5d.mp3",
+   "audio/el/m-1e79976f5d-slow.mp3"
+  ],
+  "f|Συγγνώμη που άργησα!": [
+   "audio/el/f-515f4fe6d0.mp3",
+   "audio/el/f-515f4fe6d0-slow.mp3"
+  ],
+  "m|Μην ανησυχείς, είναι εντάξει!": [
+   "audio/el/m-cdabb5999b.mp3",
+   "audio/el/m-cdabb5999b-slow.mp3"
+  ],
+  "f|Φεύγουμε στις οκτώ;": [
+   "audio/el/f-0be8d74097.mp3",
+   "audio/el/f-0be8d74097-slow.mp3"
+  ],
+  "m|Ναι, θέλω να μην αργήσουμε!": [
+   "audio/el/m-df3a68dfca.mp3",
+   "audio/el/m-df3a68dfca-slow.mp3"
+  ],
+  "f|Τι θα πάρετε;": [
+   "audio/el/f-8ed8a574c7.mp3",
+   "audio/el/f-8ed8a574c7-slow.mp3"
+  ],
+  "m|Θέλω έναν καφέ, παρακαλώ.": [
+   "audio/el/m-9c1eb6debe.mp3",
+   "audio/el/m-9c1eb6debe-slow.mp3"
+  ],
+  "f|Και για φαγητό;": [
+   "audio/el/f-023ebc783c.mp3",
+   "audio/el/f-023ebc783c-slow.mp3"
+  ],
+  "m|Μία σαλάτα, παρακαλώ.": [
+   "audio/el/m-eb3fc4178e.mp3",
+   "audio/el/m-eb3fc4178e-slow.mp3"
+  ],
+  "f|Θέλετε νερό;": [
+   "audio/el/f-23eba4faa0.mp3",
+   "audio/el/f-23eba4faa0-slow.mp3"
+  ],
+  "m|Ναι, ένα μεγάλο νερό.": [
+   "audio/el/m-d5633864b4.mp3",
+   "audio/el/m-d5633864b4-slow.mp3"
+  ],
+  "f|Πώς είναι το φαγητό;": [
+   "audio/el/f-4024507897.mp3",
+   "audio/el/f-4024507897-slow.mp3"
+  ],
+  "m|Αυτό το φαγητό είναι πολύ νόστιμο!": [
+   "audio/el/m-2c91653507.mp3",
+   "audio/el/m-2c91653507-slow.mp3"
+  ],
+  "f|Τι θέλεις να κάνουμε σήμερα;": [
+   "audio/el/f-784ed1b555.mp3",
+   "audio/el/f-784ed1b555-slow.mp3"
+  ],
+  "m|Θέλω να πάω στην παραλία.": [
+   "audio/el/m-5be6c99601.mp3",
+   "audio/el/m-5be6c99601-slow.mp3"
+  ],
+  "f|Μπορείς να έρθεις αύριο;": [
+   "audio/el/f-66aec90dec.mp3",
+   "audio/el/f-66aec90dec-slow.mp3"
+  ],
+  "m|Ναι, μπορώ να έρθω αύριο!": [
+   "audio/el/m-41ceba683d.mp3",
+   "audio/el/m-41ceba683d-slow.mp3"
+  ],
+  "f|Θα μείνεις κι άλλο;": [
+   "audio/el/f-7e56dc0dad.mp3",
+   "audio/el/f-7e56dc0dad-slow.mp3"
+  ],
+  "m|Όχι, πρέπει να φύγω τώρα.": [
+   "audio/el/m-f3a97485f1.mp3",
+   "audio/el/m-f3a97485f1-slow.mp3"
+  ],
+  "f|Πεινάς;": [
+   "audio/el/f-c293256f4d.mp3",
+   "audio/el/f-c293256f4d-slow.mp3"
+  ],
+  "m|Ναι! Πάμε να φάμε!": [
+   "audio/el/m-220015c777.mp3",
+   "audio/el/m-220015c777-slow.mp3"
+  ],
+  "f|Σου αρέσει η Αθήνα;": [
+   "audio/el/f-9e0a26c59a.mp3",
+   "audio/el/f-9e0a26c59a-slow.mp3"
+  ],
+  "m|Μου αρέσει πάρα πολύ!": [
+   "audio/el/m-b6920cf059.mp3",
+   "audio/el/m-b6920cf059-slow.mp3"
+  ],
+  "f|Έχεις τις φωτογραφίες;": [
+   "audio/el/f-be32a58a2d.mp3",
+   "audio/el/f-be32a58a2d-slow.mp3"
+  ],
+  "m|Ναι, σου στέλνω τώρα!": [
+   "audio/el/m-1802837dba.mp3",
+   "audio/el/m-1802837dba-slow.mp3"
+  ],
+  "f|Αυτό το βιβλίο είναι ωραίο.": [
+   "audio/el/f-e11e98a488.mp3",
+   "audio/el/f-e11e98a488-slow.mp3"
+  ],
+  "m|Πόσο κάνει αυτό;": [
+   "audio/el/m-68abb9ff53.mp3",
+   "audio/el/m-68abb9ff53-slow.mp3"
+  ],
+  "f|Κάνει δέκα ευρώ. Τελειώσαμε;": [
+   "audio/el/f-f6f250c8b6.mp3",
+   "audio/el/f-f6f250c8b6-slow.mp3"
+  ],
+  "m|Μου δίνεις τον λογαριασμό, παρακαλώ;": [
+   "audio/el/m-51afa380d7.mp3",
+   "audio/el/m-51afa380d7-slow.mp3"
+  ],
+  "m|Πόσο κάνει αυτό, παρακαλώ;": [
+   "audio/el/m-efa55061ec.mp3",
+   "audio/el/m-efa55061ec-slow.mp3"
+  ],
+  "m|Συγγνώμη, δεν κατάλαβα το μήνυμα.": [
+   "audio/el/m-8bc5e7a736.mp3",
+   "audio/el/m-8bc5e7a736-slow.mp3"
+  ],
+  "m|Το είπα σωστά;": [
+   "audio/el/m-ffac072483.mp3",
+   "audio/el/m-ffac072483-slow.mp3"
+  ],
+  "m|Μισό λεπτό, παρακαλώ.": [
+   "audio/el/m-30a68ce776.mp3",
+   "audio/el/m-30a68ce776-slow.mp3"
+  ]
+ }
+}
