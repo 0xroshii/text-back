@@ -16,4 +16,7 @@ head = '''<meta name="description" content="Practise short text chats in beginne
 '''
 (r/'index.html').write_text(page('').replace('<title>', head + '<title>', 1))
 (r/'dist').mkdir(exist_ok=True)
-(r/'dist/text-back.html').write_text(page('./index.html'))
+offline = page('./index.html')
+manifest_probe = "if (player && location.protocol !== 'file:') fetch('audio/manifest.json').then(r => r.json()).then(j => { if (j && obj(j.clips) === j.clips) clips = j.clips; }).catch(() => {});"
+assert offline.count(manifest_probe) == 1
+(r/'dist/text-back.html').write_text(offline.replace(manifest_probe, ''))
