@@ -62,16 +62,41 @@ function wire() {
 }
 function page(html, at) { hush(); $app.className = ''; $app.dataset.at = at; $app.innerHTML = html; wire(); scrollTo(0, 0); }
 
+/* ---------- contacts and progress ---------- */
+const scenes = { Starters: 'starters', 'Everyday & Food': 'food', 'Roshi Life': 'life', 'Grammar Traps': 'traps' };
+const names = { xiaolin: 'Xiao Lin', friend: 'Xiaomei', customer: 'Customer' };
+function contact(c) {
+  if (c.id === 'delivery') return 'customer';
+  return ['hello', 'learning', 'stuck', 'intro', 'wechat', 'tech', 'le', 'word-order'].includes(c.id) ? 'xiaolin' : 'friend';
+}
+const portrait = who => `<img class="portrait" src="${ART[who]}" width="36" height="36" alt="">`;
+const scene = c => `<img src="${ART[scenes[c.group]]}" width="480" height="200" alt="">`;
+const stamps = {
+  done: '<svg viewBox="0 0 32 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path fill="#fff2cf" d="M5 20Q1 17 2 11C3 0 24-2 25 11Q26 23 11 22L4 26Z"/><path d="M9 10v1m8-1v1m-7 4q3 3 6 0"/><circle cx="24" cy="20" r="7" fill="currentColor"/><path d="m21 20 2 2 4-4" stroke="white"/></svg>',
+  sent: '<svg viewBox="0 0 32 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 22c8 6 13-5 7-4s1 12 10 4" stroke-dasharray="1 4"/><path fill="#fff" d="M7 10 30 2l-6 21-6-7-4 3v-6Z"/><path d="M14 13 30 2 18 16" fill="#95d7c9"/></svg>'
+};
+function inboxRow(c, next) {
+  const status = S.sent[c.id] ? 'sent' : S.done[c.id] ? 'done' : '';
+  const badge = status ? `<small class="${status}">${stamps[status]}${status === 'sent' ? 'Sent for real' : 'Practised'}</small>` : '';
+  return `<button class="pick chat-row" data-go="${c.id}">${portrait(contact(c))}<span>${esc(c.title)}${badge}</span>${next === c ? '<i class="dot" aria-hidden="true"></i>' : ''}</button>`;
+}
+function inbox(group, next) {
+  const chats = CHATS.filter(c => c.group === group);
+  return `<section class="inbox"><header><h2>${group}</h2>${scene(chats[0])}</header>
+    ${group === 'Grammar Traps' ? '<p class="soft">Each reply hides one tile that English speakers often pick by mistake.</p>' : ''}
+    ${chats.map(c => inboxRow(c, next)).join('')}</section>`;
+}
+
 /* ---------- pages ---------- */
 function home() {
   const r = ready().length, next = CHATS.find(c => !S.done[c.id]), sent = Object.values(S.sent).reduce((a, b) => a + b, 0);
   const big = r ? ['review', `Practise ${r} ${r === 1 ? 'reply' : 'replies'} again`] : next ? [next.id, `${next === CHATS[0] ? 'Start' : 'Next'}: ${next.title}`] : null;
-  page(`${SITE.back ? `<a href="${SITE.back}">All games</a>` : ''}<h1>Text Back</h1>
+  page(`${SITE.back ? `<a href="${SITE.back}">All games</a>` : ''}<h1 class="brand"><svg viewBox="0 0 48 42" aria-hidden="true"><path fill="#cb5739" d="M31 13c19 0 20 16 13 21l2 7-9-3c-23 3-27-25-6-25"/><path fill="var(--sea)" stroke="var(--bg)" stroke-width="2" d="M20 1C1 1-3 17 5 25L2 36l12-5C42 36 46 1 20 1Z"/><path stroke="white" stroke-width="4" stroke-linecap="round" d="M11 16h.1m7.4 0h.1m7.4 0h.1"/></svg>Text Back</h1>
   <p>Practise a short chat in Mandarin, then send one message to a real friend.</p>
   ${looked && !voice ? '<p class="note">No Mandarin voice found on this device. You can still play by reading.</p>' : ''}${canSave ? '' : '<p class="note">This browser is not saving progress. Private browsing can cause that.</p>'}
   ${big ? `<button class="main" data-go="${big[0]}">${big[1]}</button>` : '<p class="note">Nothing to repeat today. Send your friend a message instead.</p>'}
-  <button class="pick" data-go="phrases">Phrases to copy and send<small>${sent ? `${sent} sent` : ''}</small></button>
-  ${GROUPS.map(g => `<section class="card"><h2>${g}</h2>${g === 'Grammar Traps' ? '<p class="soft">Each reply hides one tile that English speakers often pick by mistake.</p>' : ''}${CHATS.filter(c => c.group === g).map(c => `<button class="pick" data-go="${c.id}">${esc(c.title)}<small>${S.sent[c.id] ? 'Sent for real' : S.done[c.id] ? 'Practised' : ''}</small></button>`).join('')}</section>`).join('')}`, 'home');
+  <button class="pick" data-go="phrases"><span>Phrases to copy and send</span>${sent ? `<small>${sent} sent</small>` : ''}</button>
+  ${GROUPS.map(g => inbox(g, next)).join('')}`, 'home');
 }
 function phrases() {
   page(`<button data-go="home" style="align-self:flex-start">Back</button><h1>Phrases to send</h1>
@@ -88,16 +113,31 @@ const review = () => begin({ title: 'Practise again', lines: ready().slice(0, 8)
 function begin(o) {
   R = { ...o, i: 0, clean: 0, total: o.lines.filter(l => l.m).length, n: 0 };
   hush(); $app.className = 'chat'; $app.dataset.at = 'chat';
-  $app.innerHTML = '<div class="top"><button id="leave">Leave</button><button id="slow" aria-label="Play the last message slowly">Slow</button><b id="count"></b></div><div id="thread"></div><section id="say"></section>';
+  $app.innerHTML = `<header class="top"><button id="leave">Leave</button>
+    <div class="contact"><span id="avatar"></span><div><strong id="name"></strong><span id="count"></span></div></div>
+    <button id="slow" aria-label="Play the last message slowly"><svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-5v16l-5-5H3Zm13-1q4 4 0 8m3-11q7 7 0 14"/></svg>Slow</button></header>
+    <div id="thread"></div><section id="say"></section>`;
   $('leave').onclick = home; $('slow').onclick = slowly; step();
 }
 function bubble(l) {
   const t = $('thread'), b = document.createElement('button'), mine = !!l.m; b.className = `b ${mine ? 'm' : 'f'}`; b.innerHTML = text3(l.f || l.m, mine ? l.en : ''); b.onclick = () => say(l.f || l.m, mine ? 'm' : 'f'); t.append(b);
   if (!mine) { const e = document.createElement('button'); e.className = 'link'; e.textContent = 'Show English'; e.onclick = () => { b.insertAdjacentHTML('beforeend', `<span class="en">${esc(l.en)}${l.tip ? ` (${esc(l.tip)})` : ''}</span>`); e.remove(); down(); }; t.append(e); }
-  down();
 }
-const down = () => { const t = $('thread'); if (t) t.scrollTop = t.scrollHeight; };
+function down(animate = false) {
+  const t = $('thread');
+  const smooth = animate && matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  t.scrollTo({ top: t.scrollHeight, behavior: smooth ? 'smooth' : 'auto' });
+}
 function step() {
+  // A review can switch conversations between replies.
+  const c = R.chat || CHATS.find(chat => chat.lines.includes(R.lines[R.i]));
+  if (c && R.current !== c) {
+    R.current = c;
+    const who = contact(c);
+    $('avatar').innerHTML = portrait(who);
+    $('name').textContent = names[who];
+    $('thread').insertAdjacentHTML('beforeend', `<div class="opening">${scene(c)}<span>${esc(c.title)}</span></div>`);
+  }
   let heard = null;
   while (R.i < R.lines.length && R.lines[R.i].f) { bubble(R.lines[R.i]); heard = R.lines[R.i].f; R.i++; }
   if (heard) say(heard, 'f');
@@ -105,18 +145,22 @@ function step() {
   const l = R.lines[R.i], w = words(l.m).map(x => ({ hz: bare(x.hz), py: x.py.replace(/[,.!?“”]/g, '') }));
   R.n++; $('count').textContent = `Reply ${R.n} of ${R.total}`;
   R.q = { l, w, tray: shuffle([...w, ...(l.no ? words(l.no) : [])]).map((x, id) => ({ ...x, id })), line: [], misses: 0, msg: '', shown: false, need: w.length, noted: new Set() };
-  compose();
+  compose(R.n > 1);
 }
-function compose() {
+function compose(advance = false) {
+  // Keep the rack in reach when adding or removing tiles with long hints open.
+  const offset = $('say').querySelector('.builder')?.scrollTop || 0;
   const q = R.q, tile = x => `<button data-t="${x.id}">${esc(x.py)}<small lang="zh-CN">${esc(x.hz)}</small>${q.misses ? `<i>${esc(MEANS[x.hz])}</i>` : ''}</button>`;
-  $('say').innerHTML = `<p class="goal">Reply: ${esc(q.l.en)}</p><div class="tiles" id="line" aria-label="Your reply">${q.line.map(tile).join('')}</div>
-  ${q.msg ? `<p class="bad" role="status">${q.msg}</p>` : ''}${q.misses && q.l.tip ? `<p class="soft">Tip: ${esc(q.l.tip)}</p>` : ''}${q.shown ? `<p>${text3(q.l.m, q.l.en)}</p>` : ''}
-  <div class="tiles" id="tray" aria-label="Words">${q.tray.filter(x => !q.line.includes(x)).map(tile).join('')}</div>
+  $('say').innerHTML = `<div class="builder"><p class="goal">Reply: ${esc(q.l.en)}</p>
+  ${q.msg ? `<p class="bad" role="status">${q.msg}</p>` : ''}${q.misses && q.l.tip ? `<p class="soft tip">Tip: ${esc(q.l.tip)}</p>` : ''}${q.shown ? `<p>${text3(q.l.m, q.l.en)}</p>` : ''}
+  <div class="tiles" id="line" aria-label="Your reply">${q.line.map(tile).join('')}</div>
+  <div class="tiles" id="tray" aria-label="Words">${q.tray.filter(x => !q.line.includes(x)).map(tile).join('')}</div></div>
   <button class="main" id="send" ${q.line.length ? '' : 'disabled'}>Send</button>${q.misses > 1 && !q.shown ? '<button id="show">Show me the answer</button>' : ''}`;
   $('tray').querySelectorAll('button').forEach(b => b.onclick = () => { q.line.push(q.tray.find(x => x.id === +b.dataset.t)); q.msg = ''; compose(); });
   $('line').querySelectorAll('button').forEach(b => b.onclick = () => { q.line = q.line.filter(x => x.id !== +b.dataset.t); q.msg = ''; compose(); });
   $('send').onclick = check; if ($('show')) $('show').onclick = () => { q.shown = true; q.line = []; q.msg = ''; say(q.l.m, 'm'); compose(); };
-  down();
+  if (q.line.length && !q.msg) $('say').querySelector('.builder').scrollTop = offset;
+  down(advance);
 }
 // Tell the other Mandarin games which word was missed: the next word of the answer the kept tiles begin.
 const share = (x, ok) => { if (MEANS[x.hz]) try { Shared.note('text-back', { hz: x.hz, py: x.py, en: MEANS[x.hz] }, ok); } catch (e) {} };
